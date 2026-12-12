@@ -1,0 +1,39 @@
+# Контекст сборки — корень репозитория. Исключаем всё, что не нужно образам.
+
+# Зависимости и артефакты сборки (в образах ставятся/собираются заново)
+**/node_modules
+**/dist
+**/coverage
+**/.vite
+**/tsconfig.tsbuildinfo
+**/*.tsbuildinfo
+**/src/generated
+
+# Секреты и локальные env — в образы не попадают никогда
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/*.crt
+infra/nginx/certs
+
+# Git, редакторы, ОС
+.git
+.gitignore
+.gitattributes
+.vscode
+**/.idea
+**/.DS_Store
+**/*.swp
+
+# Прочее
+.pnpm-store
+**/*.log
+**/*.md
+**/README*
+.dockerignore
+compose*.yaml
+docker-compose*.yaml
+Dockerfile
+**/Dockerfile*

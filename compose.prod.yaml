@@ -1,0 +1,124 @@
+name: online-store-prod
+
+# Production-стек: postgres (внутренняя сеть) → migrate (one-shot) → backend →
+# nginx (единственный опубликованный порт). Секреты берутся только из env.
+#
+#   cp .env.example .env.production   # заполните POSTGRES_PASSWORD и SESSION_SECRET
+#   docker compose -f compose.prod.yaml --env-file .env.production up -d --build
+#   docker compose -f compose.prod.yaml --env-file .env.production ps
+#
+# DATABASE_URL собирается из POSTGRES_* и указывает на хост `postgres` внутри
+# сети. Пароль должен быть URL-безопасным (без символов : / ? # @ %).
+# COOKIE_SECURE=true ставьте только после включения HTTPS (см. infra/nginx/README.md).
+
+x-backend-env: &backend-env
+  NODE_ENV: production
+  PORT: "3001"
+  HOST: 0.0.0.0
+  DATABASE_URL: postgresql://${POSTGRES_USER:-store}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD обязателен}@postgres:5432/${POSTGRES_DB:-online_store}?schema=public
+  SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET обязателен (>=32 символа)}
+  SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-online_store.sid}
+  SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-24}
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8081}
+  TRUST_PROXY: "true"
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+
+services:
+  postgres:
+    image: postgres:18.7-alpine3.24
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-store}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD обязателен}
+      POSTGRES_DB: ${POSTGRES_DB:-online_store}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - internal
+    # Наружу не публикуется: доступ только из внутренней сети.
+
+  migrate:
+    image: online-store/backend:migrator
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+      target: migrator
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-store}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD обязателен}@postgres:5432/${POSTGRES_DB:-online_store}?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    init: true
+    networks:
+      - internal
+
+  backend:
+    image: online-store/backend:prod
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+      target: runtime
+    environment: *backend-env
+    restart: unless-stopped
+    expose:
+      - '3001'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3001/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    init: true
+    networks:
+      - internal
+
+  nginx:
+    image: online-store/nginx:prod
+    build:
+      context: .
+      dockerfile: infra/nginx/Dockerfile
+    restart: unless-stopped
+    ports:
+      - '${NGINX_PORT:-8081}:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'wget --no-verbose --tries=1 --spider http://127.0.0.1/nginx-health || exit 1']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - internal
+
+volumes:
+  postgres-data:
+    name: online-store-prod-postgres-data
+
+networks:
+  internal:
+    name: online-store-prod-internal
+    driver: bridge

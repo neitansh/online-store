@@ -1,0 +1,37 @@
+{
+  "name": "online-store",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.13.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @online-store/frontend --filter @online-store/backend dev",
+    "build": "pnpm -r build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @online-store/backend db:generate",
+    "db:migrate": "pnpm --filter @online-store/backend db:migrate",
+    "db:deploy": "pnpm --filter @online-store/backend db:deploy",
+    "db:studio": "pnpm --filter @online-store/backend db:studio",
+    "db:seed": "pnpm --filter @online-store/backend db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vue-eslint-parser": "^10.4.2"
+  }
+}
