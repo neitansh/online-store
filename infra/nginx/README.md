@@ -8,7 +8,14 @@ pnpm-воркспейса и собирает `@online-store/frontend` (`vue-tsc
 docker build -f infra/nginx/Dockerfile -t online-store/nginx:prod .
 ```
 
-Или через compose: `docker compose -f compose.prod.yaml up -d --build nginx`.
+Или через compose из корня репозитория:
+
+```bash
+docker compose -f compose.prod.yaml --env-file .env.production up -d --build nginx
+```
+
+`--env-file` обязателен, если production-переменные не экспортированы в текущую
+оболочку: compose-файл требует `POSTGRES_APP_PASSWORD` и `SESSION_SECRET`.
 
 ## Что делает конфигурация
 
@@ -19,7 +26,7 @@ docker build -f infra/nginx/Dockerfile -t online-store/nginx:prod .
 | Заголовки прокси | `Host`, `X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto`, `X-Forwarded-Host`, `X-Forwarded-Port` |
 | Таймауты | connect 5s, send/read 60s, keepalive 65s |
 | gzip | текстовые типы, `gzip_vary on`, уровень 6 |
-| Безопасность | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, `server_tokens off` |
+| Безопасность | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, `CORP`, `CSP`, `X-Permitted-Cross-Domain-Policies`, `server_tokens off` |
 | Статика | `/assets/` — `Cache-Control: public, max-age=31536000, immutable`; прочие статические файлы — 30 дней |
 | index.html | `no-store, no-cache, must-revalidate` |
 | Health | `GET /nginx-health` → `200 ok` |
@@ -66,9 +73,12 @@ backend не требует перезапуска nginx.
 
    ```yaml
    ports:
-     - '${NGINX_HTTP_PORT:-8081}:80'
+     - '${NGINX_PORT:-8081}:80'
      - '${NGINX_HTTPS_PORT:-8443}:443'
    ```
+
+   `NGINX_PORT` уже используется в `compose.prod.yaml`; `NGINX_HTTPS_PORT`
+   добавьте в `.env.production` вместе с HTTPS-портом.
 
 6. Включите защищённые cookie и корректный origin для backend:
 
@@ -77,13 +87,14 @@ backend не требует перезапуска nginx.
    CORS_ORIGIN=https://shop.example.com
    ```
 
-7. Перезапустите: `docker compose -f compose.prod.yaml up -d --build nginx`.
+7. Перезапустите:
+   `docker compose -f compose.prod.yaml --env-file .env.production up -d --build nginx`.
 
 Проверка после включения (подставьте свои домен/порт):
 
 ```bash
 curl -I https://shop.example.com/
-curl -I https://shop.example.com/api/health
+curl -I https://shop.example.com/api/v1/health
 ```
 
 Обновление сертификата: `certbot renew` + `docker compose exec nginx nginx -s reload`
