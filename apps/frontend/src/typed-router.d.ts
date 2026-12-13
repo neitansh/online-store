@@ -45,6 +45,118 @@ declare module 'vue-router/auto-routes' {
       { path: ParamValue<false> },
       | never
     >,
+    '/403': RouteRecordInfo<
+      '/403',
+      '/403',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/account': RouteRecordInfo<
+      '/account',
+      '/account',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/admin/': RouteRecordInfo<
+      '/admin/',
+      '/admin',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/admin/orders/': RouteRecordInfo<
+      '/admin/orders/',
+      '/admin/orders',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/admin/products/': RouteRecordInfo<
+      '/admin/products/',
+      '/admin/products',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/admin/products/[id]': RouteRecordInfo<
+      '/admin/products/[id]',
+      '/admin/products/:id',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
+      | never
+    >,
+    '/admin/products/create': RouteRecordInfo<
+      '/admin/products/create',
+      '/admin/products/create',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/admin/users/': RouteRecordInfo<
+      '/admin/users/',
+      '/admin/users',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/auth/login': RouteRecordInfo<
+      '/auth/login',
+      '/auth/login',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/auth/register': RouteRecordInfo<
+      '/auth/register',
+      '/auth/register',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/cart': RouteRecordInfo<
+      '/cart',
+      '/cart',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/checkout': RouteRecordInfo<
+      '/checkout',
+      '/checkout',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/orders/': RouteRecordInfo<
+      '/orders/',
+      '/orders',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/orders/[id]': RouteRecordInfo<
+      '/orders/[id]',
+      '/orders/:id',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
+      | never
+    >,
+    '/products/': RouteRecordInfo<
+      '/products/',
+      '/products',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/products/[id]': RouteRecordInfo<
+      '/products/[id]',
+      '/products/:id',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
+      | never
+    >,
   }
 
   /**
@@ -73,6 +185,134 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | 'path'
+    }
+    'src/pages/403.vue': {
+      routes:
+        | '/403'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/account.vue': {
+      routes:
+        | '/account'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/admin/index.vue': {
+      routes:
+        | '/admin/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/admin/orders/index.vue': {
+      routes:
+        | '/admin/orders/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/admin/products/index.vue': {
+      routes:
+        | '/admin/products/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/admin/products/[id].vue': {
+      routes:
+        | '/admin/products/[id]'
+      views:
+        | never
+      pathParamNames:
+        | 'id'
+    }
+    'src/pages/admin/products/create.vue': {
+      routes:
+        | '/admin/products/create'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/admin/users/index.vue': {
+      routes:
+        | '/admin/users/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/auth/login.vue': {
+      routes:
+        | '/auth/login'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/auth/register.vue': {
+      routes:
+        | '/auth/register'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/cart.vue': {
+      routes:
+        | '/cart'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/checkout.vue': {
+      routes:
+        | '/checkout'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/orders/index.vue': {
+      routes:
+        | '/orders/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/orders/[id].vue': {
+      routes:
+        | '/orders/[id]'
+      views:
+        | never
+      pathParamNames:
+        | 'id'
+    }
+    'src/pages/products/index.vue': {
+      routes:
+        | '/products/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/products/[id].vue': {
+      routes:
+        | '/products/[id]'
+      views:
+        | never
+      pathParamNames:
+        | 'id'
     }
   }
 

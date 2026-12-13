@@ -1,9 +1,9 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 
-import { fetchHealth } from '@/api/health'
-import type { HealthDatabase, HealthResponse } from '@/api/health'
-import { toApiError } from '@/api/client'
+import { toApiClientError } from '@/lib/api-client'
+import { fetchHealth } from '@/services/health.service'
+import type { HealthDatabase, HealthResponse } from '@/services/health.service'
 import type { RequestState } from '@/types/request'
 
 export const useHealthStore = defineStore('health', () => {
@@ -11,6 +11,7 @@ export const useHealthStore = defineStore('health', () => {
   const data = ref<HealthResponse | null>(null)
   const error = ref<string | null>(null)
   const errorCode = ref<string | null>(null)
+  const requestId = ref<string | null>(null)
 
   const isLoading = computed(() => state.value === 'loading')
   const database = computed<HealthDatabase | null>(() => data.value?.database ?? null)
@@ -20,19 +21,21 @@ export const useHealthStore = defineStore('health', () => {
     state.value = 'loading'
     error.value = null
     errorCode.value = null
+    requestId.value = null
 
     try {
       data.value = await fetchHealth(signal)
       state.value = 'success'
     } catch (caught) {
-      if (caught instanceof DOMException && caught.name === 'AbortError') {
+      const apiError = toApiClientError(caught)
+      if (apiError.isCanceled) {
         return
       }
 
-      const apiError = toApiError(caught)
       data.value = null
       error.value = apiError.message
       errorCode.value = apiError.code
+      requestId.value = apiError.requestId
       state.value = 'error'
     }
   }
@@ -42,6 +45,7 @@ export const useHealthStore = defineStore('health', () => {
     data.value = null
     error.value = null
     errorCode.value = null
+    requestId.value = null
   }
 
   return {
@@ -49,6 +53,7 @@ export const useHealthStore = defineStore('health', () => {
     data,
     error,
     errorCode,
+    requestId,
     isLoading,
     database,
     databaseStatus,

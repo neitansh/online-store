@@ -31,10 +31,13 @@ describe('сгенерированные маршруты (vue-router/auto-route
     expect(home.name).toBe('/')
     expect(home.path).toBe('/')
 
-    const nested = router.resolve('/products/42')
-    expect(nested.name).toBe('/[...path]')
-    expect(nested.path).toBe('/products/42')
-    expect(nested.params).toEqual({ path: 'products/42' })
+    const catalog = router.resolve('/products')
+    expect(catalog.name).toBe('/products/')
+
+    const detail = router.resolve('/products/42')
+    expect(detail.name).toBe('/products/[id]')
+    expect(detail.path).toBe('/products/42')
+    expect(detail.params).toEqual({ id: '42' })
 
     const unknown = router.resolve('/some/deep/unknown/path')
     expect(unknown.name).toBe('/[...path]')

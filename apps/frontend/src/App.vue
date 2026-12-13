@@ -1,42 +1,38 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+import { computed, watch } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
+import { storeToRefs } from 'pinia'
+
+import SiteFooter from '@/components/layout/SiteFooter.vue'
+import SiteHeader from '@/components/layout/SiteHeader.vue'
+import { useAuthStore } from '@/stores/auth'
+import { useCartStore } from '@/stores/cart'
+
+const auth = useAuthStore()
+const cart = useCartStore()
+const { isAuthenticated } = storeToRefs(auth)
+const route = useRoute()
+const pageKey = computed(() => (route.path.startsWith('/products/') ? route.fullPath : route.path))
+
+watch(
+  isAuthenticated,
+  (authenticated) => {
+    if (authenticated) void cart.load()
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-slate-50">
-    <header class="border-b border-slate-200 bg-white">
-      <div
-        class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6"
-      >
-        <RouterLink to="/" class="flex items-center gap-2 text-slate-900">
-          <span
-            class="grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-sm font-bold text-white"
-            aria-hidden="true"
-          >
-            OS
-          </span>
-          <span class="text-base font-semibold">Online Store</span>
-        </RouterLink>
-        <nav class="text-sm text-slate-600">
-          <RouterLink
-            to="/"
-            class="rounded-md px-2 py-1 transition hover:bg-slate-100 hover:text-slate-900"
-            active-class="text-indigo-700"
-          >
-            Каталог
-          </RouterLink>
-        </nav>
-      </div>
-    </header>
-
-    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
-      <RouterView />
+  <div class="flex min-h-svh flex-col bg-paper">
+    <SiteHeader />
+    <main class="min-h-[calc(100svh-var(--header-height))] flex-1">
+      <RouterView v-slot="{ Component }">
+        <Transition name="page" mode="out-in">
+          <component :is="Component" :key="pageKey" />
+        </Transition>
+      </RouterView>
     </main>
-
-    <footer class="border-t border-slate-200 bg-white">
-      <div class="mx-auto w-full max-w-6xl px-4 py-4 text-xs text-slate-500 sm:px-6">
-        Online Store · демонстрационный фронтенд
-      </div>
-    </footer>
+    <SiteFooter v-once />
   </div>
 </template>
