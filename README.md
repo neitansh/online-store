@@ -609,6 +609,21 @@ pnpm test:e2e
 `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD`, БД — `E2E_DATABASE_URL`. Global setup применяет
 миграции, seed и `admin:create`, но не удаляет данные рабочей БД.
 
+### Локальная проверка секретов
+
+В репозитории есть общий hook `.githooks/pre-push`: он запускает Gitleaks на
+всей истории и блокирует push при находке. Для нового клона установите
+Gitleaks и включите hook:
+
+```bash
+brew install gitleaks
+# или: go install github.com/gitleaks/gitleaks/v8@v8.24.3
+git config core.hooksPath .githooks
+```
+
+`.gitleaksignore` содержит точечные fingerprints для тестовых фикстур; новые
+секреты не подавляются.
+
 ## Известные ограничения
 
 - Реальный эквайринг не подключён: фиксируется заказ и статус оплаты, деньги не списываются.

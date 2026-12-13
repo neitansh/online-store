@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  printf '%s\n' \
+    '[pre-push] Gitleaks не найден.' \
+    'Установите: brew install gitleaks' \
+    'или: go install github.com/gitleaks/gitleaks/v8@v8.24.3' >&2
+  exit 1
+fi
+
+printf '%s\n' '[pre-push] Проверяю историю на секреты...'
+gitleaks git --no-banner --redact --log-opts="--all" .
