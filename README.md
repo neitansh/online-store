@@ -108,7 +108,7 @@ online-store/
 ├── infra/nginx/                  # Dockerfile frontend, nginx.conf, HTTPS
 ├── compose.yaml                  # локально: PostgreSQL
 ├── compose.prod.yaml             # production: postgres + migrate + backend + nginx
-├── eslint.config.js
+├── eslint.config.ts
 ├── tsconfig.base.json
 └── pnpm-workspace.yaml
 ```
