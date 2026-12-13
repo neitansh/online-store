@@ -21,10 +21,13 @@
     "db:migrate": "pnpm --filter @online-store/backend db:migrate",
     "db:deploy": "pnpm --filter @online-store/backend db:deploy",
     "db:studio": "pnpm --filter @online-store/backend db:studio",
-    "db:seed": "pnpm --filter @online-store/backend db:seed"
+    "db:seed": "pnpm --filter @online-store/backend db:seed",
+    "test:e2e": "playwright test",
+    "admin:create": "pnpm --filter @online-store/backend admin:create"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-vue": "^10.13.0",

@@ -30,6 +30,9 @@ pnpm-debug.log*
 coverage/
 .cache/
 .tmp/
+test-results/
+playwright-report/
+blob-report/
 !.env.production.example
 
 # Локальные инструкции AI-агентов не публикуются
