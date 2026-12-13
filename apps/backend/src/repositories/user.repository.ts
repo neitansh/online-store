@@ -1,4 +1,5 @@
 import { prisma } from '#/database/prisma'
+import type { UserRole } from '../generated/prisma/enums.ts'
 import type { PublicUser, UserRecord } from '#/models/user'
 import { toPublicUser } from '#/models/user'
 
@@ -6,6 +7,7 @@ const publicUserSelect = {
   id: true,
   email: true,
   role: true,
+  isBlocked: true,
   createdAt: true,
   updatedAt: true,
 } as const
@@ -35,6 +37,13 @@ export async function createUser(email: string, passwordHash: string): Promise<P
   return toPublicUser(user)
 }
 
+export async function updatePasswordHash(userId: string, passwordHash: string): Promise<void> {
+  await prisma.user.update({
+    where: { id: userId },
+    data: { passwordHash },
+  })
+}
+
 export async function existsByEmail(email: string): Promise<boolean> {
   const user = await prisma.user.findUnique({
     where: { email },
@@ -42,4 +51,17 @@ export async function existsByEmail(email: string): Promise<boolean> {
   })
 
   return user !== null
+}
+
+export interface SessionUser {
+  id: string
+  role: UserRole
+  isBlocked: boolean
+}
+
+export async function findSessionUser(id: string): Promise<SessionUser | null> {
+  return prisma.user.findUnique({
+    where: { id },
+    select: { id: true, role: true, isBlocked: true },
+  })
 }

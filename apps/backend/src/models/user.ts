@@ -12,6 +12,7 @@ export interface UserSource {
   id: string
   email: string
   role: UserRole
+  isBlocked: boolean
   createdAt: Date
   updatedAt: Date
 }

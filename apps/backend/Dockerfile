@@ -68,7 +68,8 @@ FROM ${NODE_IMAGE} AS runtime
 ENV NODE_ENV=production \
     PORT=3001 \
     HOST=0.0.0.0
-# libstdc++ — для нативного argon2, собранного на стадии deps.
+# Non-root пользователь. libstdc++ уже присутствует в bookworm-slim и
+# достаточен для prebuilt-бинаря argon2, скопированного со стадии deps.
 RUN groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --home-dir /app --shell /usr/sbin/nologin app
 WORKDIR /app
@@ -77,5 +78,5 @@ COPY --from=build --chown=app:app /repo/apps/backend/dist ./dist
 USER app
 EXPOSE 3001
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 3001) + '/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 3001) + '/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 CMD ["node", "dist/server.js"]

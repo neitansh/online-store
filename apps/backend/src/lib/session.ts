@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
 
-import { env } from '#/config/env'
+import { env, sessionCookieName } from '#/config/env'
 
 function promisifySessionAction(
   action: (callback: (error?: unknown) => void) => unknown,
@@ -30,5 +30,12 @@ export function destroySession(req: Request): Promise<void> {
 }
 
 export function clearSessionCookie(res: Response): void {
-  res.clearCookie(env.SESSION_COOKIE_NAME, { path: '/' })
+  // Атрибуты должны совпадать с выставляемой cookie: без Secure браузер
+  // игнорирует удаление cookie с префиксом __Host-.
+  res.clearCookie(sessionCookieName, {
+    path: '/',
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: env.COOKIE_SECURE,
+  })
 }

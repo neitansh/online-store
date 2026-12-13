@@ -4,7 +4,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { Router, type RequestHandler } from 'express'
 
+import { AppError } from '#/lib/errors'
 import { logger } from '#/lib/logger'
+import { createValidationMiddleware, type ValidationSchemas } from '#/middleware/validate'
 
 export const HTTP_METHODS = [
   'GET',
@@ -18,9 +20,10 @@ export const HTTP_METHODS = [
 
 export type HttpMethod = (typeof HTTP_METHODS)[number]
 
-const ALLOWED_EXPORTS = [...HTTP_METHODS, 'middleware'] as const
+const ALLOWED_EXPORTS = [...HTTP_METHODS, 'middleware', 'validation'] as const
 const ALLOWED_EXPORT_NAMES = new Set<string>(ALLOWED_EXPORTS)
 const METHOD_NAMES = new Set<string>(HTTP_METHODS)
+const VALIDATION_KEYS = new Set(['body', 'query', 'params', 'headers'])
 
 const ROUTE_EXTENSIONS = new Set(['.ts', '.js', '.mjs'])
 const STATIC_SEGMENT = /^[A-Za-z0-9~._-]+$/
@@ -31,6 +34,8 @@ export type RouteLoaderErrorCode =
   | 'MODULE_OUTSIDE_API_DIR'
   | 'INVALID_SEGMENT'
   | 'INVALID_MODULE_EXPORT'
+  | 'INVALID_VALIDATION'
+  | 'MISSING_VALIDATION'
   | 'DUPLICATE_ROUTE'
   | 'ROUTE_CONFLICT'
 
@@ -53,6 +58,8 @@ export interface RouteModule {
   OPTIONS?: RequestHandler | RequestHandler[]
   HEAD?: RequestHandler | RequestHandler[]
   middleware?: RequestHandler[]
+  /** Схемы по HTTP-методам: каждый экспортированный метод обязан иметь запись. */
+  validation?: Partial<Record<HttpMethod, ValidationSchemas>>
 }
 
 export interface RouteDefinition {
@@ -63,6 +70,8 @@ export interface RouteDefinition {
   shape: string
   /** Абсолютный путь к endpoint-файлу. */
   file: string
+  /** Схемы, применённые к этому маршруту. */
+  validation: ValidationSchemas
   handlers: RequestHandler[]
 }
 
@@ -261,6 +270,66 @@ export function validateRouteModule(module: unknown, file: string): RouteModule 
     result.middleware = middleware
   }
 
+  if (namespace['validation'] !== undefined) {
+    const raw = namespace['validation']
+
+    if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+      throw new RouteLoaderError(
+        'INVALID_VALIDATION',
+        `validation в «${file}» должен быть объектом: { METHOD: { body, query, params, headers } }.`,
+      )
+    }
+
+    const validation: Partial<Record<HttpMethod, ValidationSchemas>> = {}
+
+    for (const [method, schemas] of Object.entries(raw)) {
+      if (!METHOD_NAMES.has(method)) {
+        throw new RouteLoaderError(
+          'INVALID_VALIDATION',
+          `validation в «${file}» содержит неизвестный HTTP-метод «${method}».`,
+        )
+      }
+
+      if (typeof schemas !== 'object' || schemas === null || Array.isArray(schemas)) {
+        throw new RouteLoaderError(
+          'INVALID_VALIDATION',
+          `Схемы ${method} в «${file}» должны быть объектом с body/query/params/headers.`,
+        )
+      }
+
+      const unknownSources = Object.keys(schemas).filter((key) => !VALIDATION_KEYS.has(key))
+
+      if (unknownSources.length > 0) {
+        throw new RouteLoaderError(
+          'INVALID_VALIDATION',
+          `В ${method} «${file}» неизвестные источники валидации: ${unknownSources.join(', ')}.`,
+        )
+      }
+
+      validation[method as HttpMethod] = schemas as ValidationSchemas
+    }
+
+    for (const method of Object.keys(validation)) {
+      if (!result[method as HttpMethod]) {
+        throw new RouteLoaderError(
+          'INVALID_VALIDATION',
+          `validation в «${file}» объявляет ${method}, но этот HTTP-метод не экспортирован.`,
+        )
+      }
+    }
+
+    result.validation = validation
+  }
+
+  for (const method of HTTP_METHODS) {
+    if (result[method] && !result.validation?.[method]) {
+      throw new RouteLoaderError(
+        'MISSING_VALIDATION',
+        `Метод ${method} в «${file}» не объявляет схемы в экспорте validation.`,
+      )
+    }
+  }
+
   return result
 }
 
@@ -344,6 +413,69 @@ function compareRoutes(left: RouteDefinition, right: RouteDefinition): number {
   return HTTP_METHODS.indexOf(left.method) - HTTP_METHODS.indexOf(right.method)
 }
 
+/**
+ * Порядок методов в заголовке `Allow`: сначала идемпотентные, затем изменяющие.
+ */
+const ALLOW_ORDER: readonly HttpMethod[] = [
+  'GET',
+  'HEAD',
+  'POST',
+  'PUT',
+  'PATCH',
+  'DELETE',
+  'OPTIONS',
+]
+
+/**
+ * Разрешённые методы пути: методы из файла плюс неявные `HEAD` (при наличии `GET`)
+ * и `OPTIONS` (его обслуживает fallback либо явный экспорт).
+ */
+function collectAllowedMethods(group: RouteDefinition[]): HttpMethod[] {
+  const allowed = new Set<HttpMethod>()
+
+  for (const route of group) {
+    allowed.add(route.method)
+  }
+
+  if (allowed.has('GET')) {
+    allowed.add('HEAD')
+  }
+
+  allowed.add('OPTIONS')
+
+  return ALLOW_ORDER.filter((method) => allowed.has(method))
+}
+
+/**
+ * Fallback для пути: методы уже зарегистрированы, поэтому сюда попадают только
+ * неподдерживаемые. Отвечает 405 через AppError, чтобы ошибку обработал
+ * единый error-handler, а не 404-хендлер.
+ */
+function createMethodNotAllowedHandler(
+  routePath: string,
+  allowed: HttpMethod[],
+): RequestHandler {
+  const allow = allowed.join(', ')
+
+  return (req, res, next) => {
+    res.setHeader('Allow', allow)
+
+    if (req.method === 'OPTIONS') {
+      res.status(204).end()
+      return
+    }
+
+    next(
+      new AppError(
+        405,
+        'METHOD_NOT_ALLOWED',
+        `Метод ${req.method} не поддерживается для ${routePath}`,
+        { method: req.method, allowed },
+      ),
+    )
+  }
+}
+
 function registerRoutes(router: Router, routes: RouteDefinition[]): void {
   const register: Record<HttpMethod, (routePath: string, ...handlers: RequestHandler[]) => void> =
     {
@@ -356,8 +488,33 @@ function registerRoutes(router: Router, routes: RouteDefinition[]): void {
       HEAD: (routePath, ...handlers) => router.head(routePath, ...handlers),
     }
 
-  for (const route of routes) {
-    register[route.method](route.path, ...route.handlers)
+  let index = 0
+
+  // маршруты отсортированы, поэтому все методы одного пути идут подряд
+  while (index < routes.length) {
+    const first = routes[index]
+
+    if (!first) {
+      break
+    }
+
+    const group: RouteDefinition[] = []
+
+    while (index < routes.length && routes[index]?.path === first.path) {
+      const route = routes[index]
+
+      if (route) {
+        group.push(route)
+      }
+
+      index += 1
+    }
+
+    for (const route of group) {
+      register[route.method](route.path, ...route.handlers)
+    }
+
+    router.all(first.path, createMethodNotAllowedHandler(first.path, collectAllowedMethods(group)))
   }
 }
 
@@ -403,7 +560,7 @@ export async function discoverRoutes(apiDir: string): Promise<RouteDefinition[]>
     const routeModule = validateRouteModule(imported, file)
 
     if (!routeModule) {
-      logger.debug('Модуль в api/ пропущен: не экспортирует HTTP-методы', { file })
+      logger.debug({ file }, 'Модуль в api/ пропущен: не экспортирует HTTP-методы')
       continue
     }
 
@@ -418,20 +575,30 @@ export async function discoverRoutes(apiDir: string): Promise<RouteDefinition[]>
       }
 
       const handlers = Array.isArray(handler) ? handler : [handler]
+      const validation = routeModule.validation?.[method]
+
+      if (!validation) {
+        // Защита от прямой передачи RouteModule в обход validateRouteModule.
+        throw new RouteLoaderError(
+          'MISSING_VALIDATION',
+          `Метод ${method} в «${file}» не имеет схем валидации.`,
+        )
+      }
 
       routes.push({
         method,
         path: expressPath,
         shape: toShape(expressPath),
         file,
-        handlers: [...middleware, ...handlers],
+        validation,
+        handlers: [...middleware, createValidationMiddleware(validation), ...handlers],
       })
 
       registered += 1
     }
 
     if (registered === 0) {
-      logger.debug('Endpoint-файл не экспортирует HTTP-методы, пропущен', { file })
+      logger.debug({ file }, 'Endpoint-файл не экспортирует HTTP-методы, пропущен')
     }
   }
 
@@ -453,10 +620,10 @@ export async function createFileRouter(options: FileRouterOptions = {}): Promise
 
   registerRoutes(router, routes)
 
-  logger.debug('Файловые маршруты API зарегистрированы', {
-    apiDir,
-    routes: routes.map((route) => `${route.method} ${route.path}`),
-  })
+  logger.debug(
+    { apiDir, routes: routes.map((route) => `${route.method} ${route.path}`) },
+    'Файловые маршруты API зарегистрированы',
+  )
 
   return router
 }

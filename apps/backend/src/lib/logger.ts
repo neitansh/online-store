@@ -1,37 +1,60 @@
+import pino, { type DestinationStream, type Logger, type LoggerOptions } from 'pino'
+
 import { env } from '#/config/env'
 
-export type LogLevel = 'debug' | 'info' | 'warn' | 'error'
+const REDACT_PATHS = [
+  'req.headers.authorization',
+  'req.headers.cookie',
+  'res.headers["set-cookie"]',
+  'password',
+  '*.password',
+  'passwordHash',
+  '*.passwordHash',
+  'token',
+  '*.token',
+  'accessToken',
+  '*.accessToken',
+  'refreshToken',
+  '*.refreshToken',
+  'csrfToken',
+  '*.csrfToken',
+  'DATABASE_URL',
+  '*.DATABASE_URL',
+  'databaseUrl',
+  '*.databaseUrl',
+]
 
-const priority: Record<LogLevel, number> = {
-  debug: 10,
-  info: 20,
-  warn: 30,
-  error: 40,
-}
-
-function enabled(level: LogLevel): boolean {
-  return priority[level] >= priority[env.LOG_LEVEL]
-}
-
-function write(level: LogLevel, message: string, meta?: Record<string, unknown>): void {
-  if (!enabled(level)) {
-    return
+function baseOptions(): LoggerOptions {
+  const options: LoggerOptions = {
+    level: env.LOG_LEVEL,
+    base: {
+      service: 'online-store-api',
+      env: env.NODE_ENV,
+    },
+    timestamp: pino.stdTimeFunctions.isoTime,
+    redact: {
+      paths: REDACT_PATHS,
+      censor: '[REDACTED]',
+    },
   }
 
-  const line = {
-    level,
-    time: new Date().toISOString(),
-    message,
-    ...meta,
+  if (env.NODE_ENV === 'development') {
+    options.transport = {
+      target: 'pino-pretty',
+      options: {
+        colorize: true,
+        translateTime: 'SYS:standard',
+        ignore: 'pid,hostname,service,env',
+      },
+    }
   }
 
-  const target = level === 'error' || level === 'warn' ? process.stderr : process.stdout
-  target.write(`${JSON.stringify(line)}\n`)
+  return options
 }
 
-export const logger = {
-  debug: (message: string, meta?: Record<string, unknown>) => write('debug', message, meta),
-  info: (message: string, meta?: Record<string, unknown>) => write('info', message, meta),
-  warn: (message: string, meta?: Record<string, unknown>) => write('warn', message, meta),
-  error: (message: string, meta?: Record<string, unknown>) => write('error', message, meta),
+/** Создаёт logger; отдельный stream используется в тестах для захвата вывода. */
+export function createLogger(stream?: DestinationStream): Logger {
+  return stream ? pino(baseOptions(), stream) : pino(baseOptions())
 }
+
+export const logger = createLogger()

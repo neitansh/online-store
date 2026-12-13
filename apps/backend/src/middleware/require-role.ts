@@ -6,7 +6,7 @@ import { AppError } from '#/lib/app-error'
 export function requireRole(...roles: UserRole[]): RequestHandler {
   return (req, _res, next) => {
     if (!req.user) {
-      next(new AppError(401, 'UNAUTHORIZED', 'Требуется авторизация'))
+      next(new AppError(401, 'UNAUTHENTICATED', 'Требуется авторизация'))
       return
     }
 

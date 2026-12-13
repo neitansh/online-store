@@ -1,10 +1,7 @@
-import type { Request, Response } from 'express'
+import type { RequestHandler } from 'express'
 
-export function notFoundHandler(req: Request, res: Response): void {
-  res.status(404).json({
-    error: {
-      code: 'NOT_FOUND',
-      message: `Маршрут ${req.method} ${req.path} не найден`,
-    },
-  })
+import { AppError } from '#/lib/errors'
+
+export const notFoundHandler: RequestHandler = (_req, _res, next) => {
+  next(new AppError(404, 'NOT_FOUND', 'Маршрут не найден'))
 }

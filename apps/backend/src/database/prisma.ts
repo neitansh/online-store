@@ -2,6 +2,7 @@ import { PrismaPg } from '@prisma/adapter-pg'
 
 import { env } from '#/config/env'
 import { PrismaClient } from '../generated/prisma/client.ts'
+import { serializeError } from '#/lib/errors'
 import { logger } from '#/lib/logger'
 
 const adapter = new PrismaPg({ connectionString: env.DATABASE_URL })
@@ -24,9 +25,7 @@ export async function pingDatabase(): Promise<DatabasePing> {
     await prisma.$queryRaw`SELECT 1`
     return { status: 'up', latencyMs: Math.round((performance.now() - startedAt) * 100) / 100 }
   } catch (error) {
-    logger.error('Проверка соединения с БД не удалась', {
-      error: error instanceof Error ? error.message : String(error),
-    })
+    logger.error({ err: serializeError(error) }, 'Проверка соединения с БД не удалась')
     return { status: 'down', latencyMs: Math.round((performance.now() - startedAt) * 100) / 100 }
   }
 }

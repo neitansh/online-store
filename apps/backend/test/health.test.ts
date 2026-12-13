@@ -30,7 +30,10 @@ describe('GET /api/health', () => {
     ).get('/api/health')
 
     expect(response.status).toBe(503)
-    expect(response.body.data.status).toBe('degraded')
-    expect(response.body.data.database).toEqual({ status: 'down', latencyMs: 2.5 })
+    expect(response.body.success).toBe(false)
+    expect(response.body.data).toBeNull()
+    expect(response.body.error.code).toBe('SERVICE_UNAVAILABLE')
+    expect(response.body.error.details).toEqual({ database: 'down' })
+    expect(response.headers['x-request-id']).toBe(response.body.meta.requestId)
   })
 })

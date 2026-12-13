@@ -36,14 +36,16 @@ function buildApp() {
 const app = buildApp()
 
 describe('error handler', () => {
-  it('ZodError → 400 VALIDATION_ERROR с деталями', async () => {
+  it('ZodError → 422 VALIDATION_ERROR с деталями', async () => {
     const response = await request(app).post('/zod').send({ count: -1 })
 
-    expect(response.status).toBe(400)
+    expect(response.status).toBe(422)
+    expect(response.body.success).toBe(false)
+    expect(response.body.data).toBeNull()
     expect(response.body.error.code).toBe('VALIDATION_ERROR')
-    expect(response.body.error.details).toEqual([
-      { path: 'count', message: expect.any(String) },
-    ])
+    expect(response.body.error.details).toEqual({ count: [expect.any(String)] })
+    expect(response.body.meta.requestId).toEqual(expect.any(String))
+    expect(response.headers['x-request-id']).toBe(response.body.meta.requestId)
   })
 
   it('AppError → переданный статус, код и details', async () => {
@@ -62,8 +64,9 @@ describe('error handler', () => {
 
     expect(response.status).toBe(500)
     expect(response.body.error).toEqual({
-      code: 'INTERNAL_ERROR',
+      code: 'INTERNAL_SERVER_ERROR',
       message: 'Внутренняя ошибка сервера',
+      details: null,
     })
     expect(JSON.stringify(response.body)).not.toContain('секретная внутренняя деталь')
     expect(JSON.stringify(response.body)).not.toContain('at ')

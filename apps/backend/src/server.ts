@@ -4,16 +4,13 @@ import { createApp } from '#/app'
 import { env } from '#/config/env'
 import { closeSessionPool } from '#/database/pool'
 import { disconnectDatabase } from '#/database/prisma'
+import { serializeError } from '#/lib/errors'
 import { logger } from '#/lib/logger'
 
 const app = await createApp()
 
 const server: Server = app.listen(env.PORT, env.HOST, () => {
-  logger.info('Backend запущен', {
-    host: env.HOST,
-    port: env.PORT,
-    env: env.NODE_ENV,
-  })
+  logger.info({ host: env.HOST, port: env.PORT, env: env.NODE_ENV }, 'Backend запущен')
 })
 
 let shuttingDown = false
@@ -24,7 +21,7 @@ async function shutdown(signal: string): Promise<void> {
   }
 
   shuttingDown = true
-  logger.info('Получен сигнал завершения, останавливаю сервер', { signal })
+  logger.info({ signal }, 'Получен сигнал завершения, останавливаю сервер')
 
   const forceExit = setTimeout(() => {
     logger.error('Не удалось корректно завершить работу за 10 секунд')
@@ -35,7 +32,7 @@ async function shutdown(signal: string): Promise<void> {
 
   server.close(async (error) => {
     if (error) {
-      logger.error('Ошибка при остановке HTTP-сервера', { error: error.message })
+      logger.error({ err: serializeError(error) }, 'Ошибка при остановке HTTP-сервера')
     }
 
     try {
@@ -45,9 +42,7 @@ async function shutdown(signal: string): Promise<void> {
       clearTimeout(forceExit)
       process.exit(error ? 1 : 0)
     } catch (closeError) {
-      logger.error('Ошибка при закрытии соединений с БД', {
-        error: closeError instanceof Error ? closeError.message : String(closeError),
-      })
+      logger.error({ err: serializeError(closeError) }, 'Ошибка при закрытии соединений с БД')
       process.exit(1)
     }
   })
@@ -62,13 +57,11 @@ process.on('SIGTERM', () => {
 })
 
 process.on('unhandledRejection', (reason) => {
-  logger.error('Необработанный unhandledRejection', {
-    reason: reason instanceof Error ? reason.message : String(reason),
-  })
+  logger.error({ err: serializeError(reason) }, 'Необработанный unhandledRejection')
   process.exit(1)
 })
 
 process.on('uncaughtException', (error) => {
-  logger.error('Необработанное исключение uncaughtException', { error: error.message })
+  logger.error({ err: serializeError(error) }, 'Необработанное исключение uncaughtException')
   process.exit(1)
 })
