@@ -67,7 +67,7 @@ const orderSummarySelect = {
   status: true,
   totalAmount: true,
   createdAt: true,
-  items: { select: { id: true } },
+  _count: { select: { items: true } },
 } satisfies OrderSelect
 
 type OrderSummaryRow = {
@@ -75,7 +75,7 @@ type OrderSummaryRow = {
   status: OrderStatus
   totalAmount: Prisma.Decimal
   createdAt: Date
-  items: { id: string }[]
+  _count: { items: number }
 }
 
 function toSummary(source: OrderSummaryRow): OrderSummarySource {
@@ -84,7 +84,7 @@ function toSummary(source: OrderSummaryRow): OrderSummarySource {
     status: source.status,
     totalAmount: source.totalAmount,
     createdAt: source.createdAt,
-    itemCount: source.items.length,
+    itemCount: source._count.items,
   }
 }
 
@@ -160,24 +160,19 @@ export async function findIdempotencyKeyTx(
  * raw-запроса иначе, чем строкой.
  */
 export async function lockProducts(tx: OrderTx, productIds: string[]): Promise<LockedProduct[]> {
-  const locked: LockedProduct[] = []
-
-  for (const productId of [...productIds].sort()) {
-    const rows = await tx.$queryRaw<LockedProduct[]>`
-      SELECT id, name, price::text AS price, stock, is_active AS "isActive"
-      FROM products
-      WHERE id = ${productId}::uuid
-      FOR UPDATE
-    `
-
-    const row = rows[0]
-
-    if (row) {
-      locked.push(row)
-    }
+  if (productIds.length === 0) {
+    return []
   }
 
-  return locked
+  // Один запрос вместо N: PostgreSQL сортирует строки до FOR UPDATE,
+  // поэтому порядок блокировок остаётся стабильным и дедлоки не появляются.
+  return tx.$queryRaw<LockedProduct[]>`
+    SELECT id, name, price::text AS price, stock, is_active AS "isActive"
+    FROM products
+    WHERE id = ANY(${productIds}::uuid[])
+    ORDER BY id
+    FOR UPDATE
+  `
 }
 
 export async function createOrder(tx: OrderTx, order: NewOrder): Promise<OrderSource> {
