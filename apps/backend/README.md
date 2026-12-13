@@ -200,6 +200,7 @@ Endpoint-файлы лежат в `src/api`.
 - `20261212124618_user_is_blocked`
 - `20261212131441_shop_business_logic`
 - `20261212143000_catalog_taxonomy`
+- `20261213150000_webp_product_images`
 
 Seed идемпотентен; ADMIN создаётся только при наличии
 `SEED_ADMIN_EMAIL` и `SEED_ADMIN_PASSWORD` (пароль — не короче 12 символов).

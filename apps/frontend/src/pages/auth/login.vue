@@ -50,7 +50,7 @@ async function submit(): Promise<void> {
     <aside class="relative hidden min-h-full overflow-hidden rounded-2xl bg-ink lg:col-span-6 lg:block">
       <picture class="block h-full w-full">
         <source srcset="/products/build-monolith-600.webp 600w, /products/build-monolith.webp 1400w" sizes="(max-width: 1023px) 1px, 50vw" type="image/webp" />
-        <img src="/products/build-monolith.jpg" alt="Сборка PC STORE" width="1400" height="1050" class="h-full w-full object-cover opacity-80" loading="lazy" decoding="async" />
+        <img src="/products/build-monolith.webp" alt="Сборка PC STORE" width="1400" height="1050" class="h-full w-full object-cover opacity-80" loading="lazy" decoding="async" />
       </picture>
       <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
       <div class="absolute inset-x-8 bottom-8 text-paper">

@@ -1,17 +1,17 @@
 import type { ProductCategory } from '@/types/api'
 
 export const CATEGORY_IMAGES: Record<ProductCategory, string> = {
-  PREBUILT: '/products/build-vector.jpg',
-  GPU: '/products/gpu.jpg',
-  CPU: '/products/cpu.jpg',
-  MOTHERBOARD: '/products/motherboard.jpg',
-  MEMORY: '/products/memory.jpg',
-  STORAGE: '/products/storage.jpg',
-  CASE: '/products/case.jpg',
-  COOLING: '/products/cooling.jpg',
-  PSU: '/products/psu.jpg',
-  PERIPHERAL: '/products/cpu.jpg',
-  OTHER: '/products/hero-system.jpg',
+  PREBUILT: '/products/build-vector.webp',
+  GPU: '/products/gpu.webp',
+  CPU: '/products/cpu.webp',
+  MOTHERBOARD: '/products/motherboard.webp',
+  MEMORY: '/products/memory.webp',
+  STORAGE: '/products/storage.webp',
+  CASE: '/products/case.webp',
+  COOLING: '/products/cooling.webp',
+  PSU: '/products/psu.webp',
+  PERIPHERAL: '/products/cpu.webp',
+  OTHER: '/products/hero-system.webp',
 }
 
 export const SPEC_LABELS: Record<string, string> = {

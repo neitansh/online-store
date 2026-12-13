@@ -56,7 +56,7 @@ function submit(): void {
     <label class="flex flex-col gap-2"><span class="eyebrow">Описание</span><textarea v-model="form.description" rows="5" maxlength="5000" class="field"></textarea></label>
     <div class="grid gap-6 sm:grid-cols-2">
       <label class="flex flex-col gap-2"><span class="eyebrow">Бренд</span><input v-model="form.brand" type="text" maxlength="80" class="field" placeholder="PC STORE" /></label>
-      <label class="flex flex-col gap-2"><span class="eyebrow">Ссылка на изображение</span><input v-model="form.imageUrl" type="text" class="field" placeholder="/products/object.jpg" /><FieldMessage :message="touched ? imageUrlError : null" /></label>
+      <label class="flex flex-col gap-2"><span class="eyebrow">Ссылка на изображение</span><input v-model="form.imageUrl" type="text" class="field" placeholder="/products/object.webp" /><FieldMessage :message="touched ? imageUrlError : null" /></label>
     </div>
     <div class="grid gap-6 sm:grid-cols-2">
       <label class="flex flex-col gap-2"><span class="eyebrow">Цена, ₽</span><input v-model="form.price" type="text" inputmode="decimal" class="field" placeholder="1999.00" /><FieldMessage :message="touched ? priceError : null" /></label>

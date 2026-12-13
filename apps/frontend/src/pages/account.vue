@@ -51,7 +51,7 @@ async function handleLogout(): Promise<void> {
         </div>
       </section>
       <aside class="relative hidden min-h-[420px] overflow-hidden rounded-2xl bg-ink lg:col-span-5 lg:block">
-        <img src="/products/build-monolith.jpg" alt="Сборка PC STORE" class="h-full w-full object-cover opacity-80" />
+        <img src="/products/build-monolith.webp" alt="Сборка PC STORE" class="h-full w-full object-cover opacity-80" />
         <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
         <div class="absolute inset-x-6 bottom-6 text-paper"><p class="mt-3 font-display text-2xl uppercase leading-[0.95] tracking-[-0.04em]">Инструменты<br />остаются с вами.</p></div>
       </aside>

@@ -825,7 +825,7 @@ describe('Схемы: строгая валидация входа', () => {
 
     const base = { name: 'Товар', price: '1.00' }
     const accepted = [
-      '/products/catalog/01-vector-1.jpg',
+      '/products/catalog/01-vector-1.webp',
       'https://cdn.example.com/img/a.png',
       'http://example.com/a.png?size=400#frag',
     ]
@@ -842,13 +842,13 @@ describe('Схемы: строгая валидация входа', () => {
     const { adminProductCreateSchema } = await import('#/models/schemas')
 
     const rejected = [
-      '//evil.example/x.jpg',
+      '//evil.example/x.webp',
       'javascript:alert(1)',
       'data:image/png;base64,AAAA',
       'https://user:pass@cdn.example.com/a.png',
       'products/a.png',
       '   ',
-      '/\\evil.example/x.jpg',
+      '/\\evil.example/x.webp',
     ]
 
     for (const imageUrl of rejected) {

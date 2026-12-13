@@ -514,7 +514,7 @@ bodyless-запросы и GET не затрагиваются. Ошибки о�
 
 Миграции: `20261212112003_init`, `20261212122953_rate_limit`,
 `20261212124618_user_is_blocked`, `20261212131441_shop_business_logic`,
-`20261212143000_catalog_taxonomy`.
+`20261212143000_catalog_taxonomy`, `20261213150000_webp_product_images`.
 
 ## Docker
 

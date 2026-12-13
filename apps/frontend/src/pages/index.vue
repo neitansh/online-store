@@ -32,7 +32,7 @@ const visibleCategories = computed(() => categories.value.filter((category) => c
 const systemSpecs = computed(() => keySpecs(flagship.value?.specs ?? null, ['cpu', 'gpu', 'ram']))
 
 function webpSrc(src: string | null | undefined): string | null {
-  return src && /^\/products\/.+\.jpe?g$/i.test(src) ? src.replace(/\.jpe?g$/i, '.webp') : null
+  return src && /^\/products\/.+\.webp$/i.test(src) ? src : null
 }
 
 async function load(): Promise<void> {
@@ -88,7 +88,7 @@ onBeforeUnmount(() => controller?.abort())
                 <source media="(max-width: 640px)" srcset="/products/hero-system-700.webp" type="image/webp" />
                 <source srcset="/products/hero-system.webp" type="image/webp" />
                 <img
-                  src="/products/hero-system.jpg"
+                  src="/products/hero-system.webp"
                   alt="Сборка PC STORE в графитовом корпусе"
                   width="1400"
                   height="1050"

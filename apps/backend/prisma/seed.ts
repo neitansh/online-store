@@ -53,7 +53,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Тихая мощность на реальных компонентах.",
     "price": "289000.00",
     "stock": 4,
-    "imageUrl": "/products/catalog/01-vector-1.jpg",
+    "imageUrl": "/products/catalog/01-vector-1.webp",
     "category": "PREBUILT",
     "brand": "PC STORE",
     "specs": {
@@ -75,7 +75,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Предел, собранный вручную.",
     "price": "579000.00",
     "stock": 2,
-    "imageUrl": "/products/catalog/02-monolith-x.jpg",
+    "imageUrl": "/products/catalog/02-monolith-x.webp",
     "category": "PREBUILT",
     "brand": "PC STORE",
     "specs": {
@@ -97,7 +97,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Большая мощность. Малый след.",
     "price": "389000.00",
     "stock": 3,
-    "imageUrl": "/products/catalog/03-aperture-s.jpg",
+    "imageUrl": "/products/catalog/03-aperture-s.webp",
     "category": "PREBUILT",
     "brand": "PC STORE",
     "specs": {
@@ -119,7 +119,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "32 ГБ GDDR7. Флагман без компромиссов.",
     "price": "219990.00",
     "stock": 3,
-    "imageUrl": "/products/catalog/04-asus-rog-astral-geforce-rtx-5090-oc.jpg",
+    "imageUrl": "/products/catalog/04-asus-rog-astral-geforce-rtx-5090-oc.webp",
     "category": "GPU",
     "brand": "ASUS",
     "specs": {
@@ -138,7 +138,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Кэш, который чувствуется.",
     "price": "44990.00",
     "stock": 12,
-    "imageUrl": "/products/catalog/05-amd-ryzen-7-9800x3d.jpg",
+    "imageUrl": "/products/catalog/05-amd-ryzen-7-9800x3d.webp",
     "category": "CPU",
     "brand": "AMD",
     "specs": {
@@ -158,7 +158,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Основание для серьёзной сборки.",
     "price": "24990.00",
     "stock": 9,
-    "imageUrl": "/products/catalog/06-msi-mag-b850-tomahawk-max-wifi.jpg",
+    "imageUrl": "/products/catalog/06-msi-mag-b850-tomahawk-max-wifi.webp",
     "category": "MOTHERBOARD",
     "brand": "MSI",
     "specs": {
@@ -178,7 +178,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "32 ГБ без пауз.",
     "price": "11990.00",
     "stock": 18,
-    "imageUrl": "/products/catalog/07-kingston-fury-beast-32gb-ddr5-6000-cl30.jpg",
+    "imageUrl": "/products/catalog/07-kingston-fury-beast-32gb-ddr5-6000-cl30.webp",
     "category": "MEMORY",
     "brand": "Kingston",
     "specs": {
@@ -197,7 +197,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Тишина как конструкция.",
     "price": "16990.00",
     "stock": 11,
-    "imageUrl": "/products/catalog/08-fractal-design-north.jpg",
+    "imageUrl": "/products/catalog/08-fractal-design-north.webp",
     "category": "CASE",
     "brand": "Fractal Design",
     "specs": {
@@ -216,7 +216,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Тепло уходит. Остаётся тишина.",
     "price": "11990.00",
     "stock": 8,
-    "imageUrl": "/products/catalog/09-arctic-liquid-freezer-iii-360.jpg",
+    "imageUrl": "/products/catalog/09-arctic-liquid-freezer-iii-360.webp",
     "category": "COOLING",
     "brand": "Arctic",
     "specs": {
@@ -235,7 +235,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "16 ядер. Два характера.",
     "price": "74990.00",
     "stock": 5,
-    "imageUrl": "/products/catalog/10-amd-ryzen-9-9950x3d.jpg",
+    "imageUrl": "/products/catalog/10-amd-ryzen-9-9950x3d.webp",
     "category": "CPU",
     "brand": "AMD",
     "specs": {
@@ -255,7 +255,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Точность в шести ядрах.",
     "price": "24990.00",
     "stock": 15,
-    "imageUrl": "/products/catalog/11-amd-ryzen-5-9600x.jpg",
+    "imageUrl": "/products/catalog/11-amd-ryzen-5-9600x.webp",
     "category": "CPU",
     "brand": "AMD",
     "specs": {
@@ -275,7 +275,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Максимум для рабочих задач.",
     "price": "64990.00",
     "stock": 7,
-    "imageUrl": "/products/catalog/12-intel-core-ultra-9-285k.jpg",
+    "imageUrl": "/products/catalog/12-intel-core-ultra-9-285k.webp",
     "category": "CPU",
     "brand": "Intel",
     "specs": {
@@ -295,7 +295,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Универсальный рабочий инструмент.",
     "price": "42990.00",
     "stock": 9,
-    "imageUrl": "/products/catalog/13-intel-core-ultra-7-265k.jpg",
+    "imageUrl": "/products/catalog/13-intel-core-ultra-7-265k.webp",
     "category": "CPU",
     "brand": "Intel",
     "specs": {
@@ -315,7 +315,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Баланс без лишнего.",
     "price": "29990.00",
     "stock": 10,
-    "imageUrl": "/products/catalog/14-intel-core-ultra-5-245k.jpg",
+    "imageUrl": "/products/catalog/14-intel-core-ultra-5-245k.webp",
     "category": "CPU",
     "brand": "Intel",
     "specs": {
@@ -335,7 +335,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "16 ГБ GDDR7 для 4K.",
     "price": "119990.00",
     "stock": 6,
-    "imageUrl": "/products/catalog/15-msi-geforce-rtx-5080-16g-gaming-trio-oc.jpg",
+    "imageUrl": "/products/catalog/15-msi-geforce-rtx-5080-16g-gaming-trio-oc.webp",
     "category": "GPU",
     "brand": "MSI",
     "specs": {
@@ -354,7 +354,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Рабочая лошадка для 1440p.",
     "price": "84990.00",
     "stock": 8,
-    "imageUrl": "/products/catalog/16-asus-tuf-gaming-geforce-rtx-5070-ti-16gb-oc.jpg",
+    "imageUrl": "/products/catalog/16-asus-tuf-gaming-geforce-rtx-5070-ti-16gb-oc.webp",
     "category": "GPU",
     "brand": "ASUS",
     "specs": {
@@ -373,7 +373,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Тихая графика для 1440p.",
     "price": "59990.00",
     "stock": 10,
-    "imageUrl": "/products/catalog/17-gigabyte-geforce-rtx-5070-windforce-oc-12g.jpg",
+    "imageUrl": "/products/catalog/17-gigabyte-geforce-rtx-5070-windforce-oc-12g.webp",
     "category": "GPU",
     "brand": "Gigabyte",
     "specs": {
@@ -392,7 +392,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Красный флагман для 4K.",
     "price": "74990.00",
     "stock": 7,
-    "imageUrl": "/products/catalog/18-sapphire-nitro-radeon-rx-9070-xt.jpg",
+    "imageUrl": "/products/catalog/18-sapphire-nitro-radeon-rx-9070-xt.webp",
     "category": "GPU",
     "brand": "Sapphire",
     "specs": {
@@ -411,7 +411,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Тихий Radeon для 1440p.",
     "price": "64990.00",
     "stock": 6,
-    "imageUrl": "/products/catalog/19-powercolor-hellhound-radeon-rx-9070.jpg",
+    "imageUrl": "/products/catalog/19-powercolor-hellhound-radeon-rx-9070.webp",
     "category": "GPU",
     "brand": "PowerColor",
     "specs": {
@@ -430,7 +430,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Платформа без узких мест.",
     "price": "44990.00",
     "stock": 4,
-    "imageUrl": "/products/catalog/20-asus-rog-strix-x870e-e-gaming-wifi.jpg",
+    "imageUrl": "/products/catalog/20-asus-rog-strix-x870e-e-gaming-wifi.webp",
     "category": "MOTHERBOARD",
     "brand": "ASUS",
     "specs": {
@@ -450,7 +450,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Основа для AM5.",
     "price": "29990.00",
     "stock": 6,
-    "imageUrl": "/products/catalog/21-gigabyte-x870-aorus-elite-wifi7.jpg",
+    "imageUrl": "/products/catalog/21-gigabyte-x870-aorus-elite-wifi7.webp",
     "category": "MOTHERBOARD",
     "brand": "Gigabyte",
     "specs": {
@@ -470,7 +470,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Стальной характер.",
     "price": "21990.00",
     "stock": 7,
-    "imageUrl": "/products/catalog/22-asrock-b850-steel-legend-wifi.jpg",
+    "imageUrl": "/products/catalog/22-asrock-b850-steel-legend-wifi.webp",
     "category": "MOTHERBOARD",
     "brand": "ASRock",
     "specs": {
@@ -490,7 +490,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Надёжная база AM5.",
     "price": "15990.00",
     "stock": 8,
-    "imageUrl": "/products/catalog/23-asus-tuf-gaming-b650-plus-wifi.jpg",
+    "imageUrl": "/products/catalog/23-asus-tuf-gaming-b650-plus-wifi.webp",
     "category": "MOTHERBOARD",
     "brand": "ASUS",
     "specs": {
@@ -510,7 +510,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Память для Ryzen.",
     "price": "12490.00",
     "stock": 14,
-    "imageUrl": "/products/catalog/24-corsair-vengeance-32gb-ddr5-6000-cl30.jpg",
+    "imageUrl": "/products/catalog/24-corsair-vengeance-32gb-ddr5-6000-cl30.webp",
     "category": "MEMORY",
     "brand": "Corsair",
     "specs": {
@@ -529,7 +529,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Свет и скорость.",
     "price": "14990.00",
     "stock": 10,
-    "imageUrl": "/products/catalog/25-g-skill-trident-z5-neo-rgb-32gb-ddr5-6000-cl30.jpg",
+    "imageUrl": "/products/catalog/25-g-skill-trident-z5-neo-rgb-32gb-ddr5-6000-cl30.webp",
     "category": "MEMORY",
     "brand": "G.Skill",
     "specs": {
@@ -548,7 +548,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Больше памяти. Меньше пауз.",
     "price": "21990.00",
     "stock": 8,
-    "imageUrl": "/products/catalog/26-crucial-pro-64gb-ddr5-5600.jpg",
+    "imageUrl": "/products/catalog/26-crucial-pro-64gb-ddr5-5600.webp",
     "category": "MEMORY",
     "brand": "Crucial",
     "specs": {
@@ -567,7 +567,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Скорость в деталях.",
     "price": "13990.00",
     "stock": 12,
-    "imageUrl": "/products/catalog/27-teamgroup-t-force-delta-rgb-32gb-ddr5-6400.jpg",
+    "imageUrl": "/products/catalog/27-teamgroup-t-force-delta-rgb-32gb-ddr5-6400.webp",
     "category": "MEMORY",
     "brand": "TeamGroup",
     "specs": {
@@ -586,7 +586,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Скорость без ожидания.",
     "price": "16990.00",
     "stock": 15,
-    "imageUrl": "/products/catalog/28-samsung-990-pro-2tb.jpg",
+    "imageUrl": "/products/catalog/28-samsung-990-pro-2tb.webp",
     "category": "STORAGE",
     "brand": "Samsung",
     "specs": {
@@ -606,7 +606,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Игровой запас.",
     "price": "15490.00",
     "stock": 16,
-    "imageUrl": "/products/catalog/29-wd-black-sn850x-2tb.jpg",
+    "imageUrl": "/products/catalog/29-wd-black-sn850x-2tb.webp",
     "category": "STORAGE",
     "brand": "Western Digital",
     "specs": {
@@ -626,7 +626,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "PCIe 5.0 без компромиссов.",
     "price": "24990.00",
     "stock": 7,
-    "imageUrl": "/products/catalog/30-crucial-t705-2tb.jpg",
+    "imageUrl": "/products/catalog/30-crucial-t705-2tb.webp",
     "category": "STORAGE",
     "brand": "Crucial",
     "specs": {
@@ -646,7 +646,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Быстрый и компактный.",
     "price": "13990.00",
     "stock": 12,
-    "imageUrl": "/products/catalog/31-kingston-kc3000-2tb.jpg",
+    "imageUrl": "/products/catalog/31-kingston-kc3000-2tb.webp",
     "category": "STORAGE",
     "brand": "Kingston",
     "specs": {
@@ -666,7 +666,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Ресурс для больших проектов.",
     "price": "15990.00",
     "stock": 9,
-    "imageUrl": "/products/catalog/32-seagate-firecuda-530-2tb.jpg",
+    "imageUrl": "/products/catalog/32-seagate-firecuda-530-2tb.webp",
     "category": "STORAGE",
     "brand": "Seagate",
     "specs": {
@@ -686,7 +686,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Стекло. Металл. Простор.",
     "price": "18990.00",
     "stock": 8,
-    "imageUrl": "/products/catalog/33-lian-li-o11-dynamic-evo.jpg",
+    "imageUrl": "/products/catalog/33-lian-li-o11-dynamic-evo.webp",
     "category": "CASE",
     "brand": "Lian Li",
     "specs": {
@@ -705,7 +705,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Поток без компромиссов.",
     "price": "14990.00",
     "stock": 10,
-    "imageUrl": "/products/catalog/34-nzxt-h7-flow.jpg",
+    "imageUrl": "/products/catalog/34-nzxt-h7-flow.webp",
     "category": "CASE",
     "brand": "NZXT",
     "specs": {
@@ -724,7 +724,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Простая правильная база.",
     "price": "10990.00",
     "stock": 14,
-    "imageUrl": "/products/catalog/35-corsair-4000d-airflow.jpg",
+    "imageUrl": "/products/catalog/35-corsair-4000d-airflow.webp",
     "category": "CASE",
     "brand": "Corsair",
     "specs": {
@@ -743,7 +743,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Тишина по проекту.",
     "price": "21990.00",
     "stock": 6,
-    "imageUrl": "/products/catalog/36-be-quiet-dark-base-700.jpg",
+    "imageUrl": "/products/catalog/36-be-quiet-dark-base-700.webp",
     "category": "CASE",
     "brand": "be quiet!",
     "specs": {
@@ -762,7 +762,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Воздух, который не сдаётся.",
     "price": "16990.00",
     "stock": 9,
-    "imageUrl": "/products/catalog/37-noctua-nh-d15-g2.jpg",
+    "imageUrl": "/products/catalog/37-noctua-nh-d15-g2.webp",
     "category": "COOLING",
     "brand": "Noctua",
     "specs": {
@@ -781,7 +781,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Контроль температуры и стиля.",
     "price": "29990.00",
     "stock": 5,
-    "imageUrl": "/products/catalog/38-nzxt-kraken-elite-360-rgb.jpg",
+    "imageUrl": "/products/catalog/38-nzxt-kraken-elite-360-rgb.webp",
     "category": "COOLING",
     "brand": "NZXT",
     "specs": {
@@ -800,7 +800,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Охлаждение под контролем.",
     "price": "32990.00",
     "stock": 4,
-    "imageUrl": "/products/catalog/39-corsair-icue-h150i-elite-lcd-xt.jpg",
+    "imageUrl": "/products/catalog/39-corsair-icue-h150i-elite-lcd-xt.webp",
     "category": "COOLING",
     "brand": "Corsair",
     "specs": {
@@ -819,7 +819,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Практичный выбор.",
     "price": "4990.00",
     "stock": 20,
-    "imageUrl": "/products/catalog/40-thermalright-peerless-assassin-120-se.jpg",
+    "imageUrl": "/products/catalog/40-thermalright-peerless-assassin-120-se.webp",
     "category": "COOLING",
     "brand": "Thermalright",
     "specs": {
@@ -838,7 +838,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Запас питания без лишнего шума.",
     "price": "19990.00",
     "stock": 9,
-    "imageUrl": "/products/catalog/41-corsair-rm1000x-shift.jpg",
+    "imageUrl": "/products/catalog/41-corsair-rm1000x-shift.webp",
     "category": "PSU",
     "brand": "Corsair",
     "specs": {
@@ -857,7 +857,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Стабильность на годы.",
     "price": "22990.00",
     "stock": 6,
-    "imageUrl": "/products/catalog/42-seasonic-vertex-gx-1000.jpg",
+    "imageUrl": "/products/catalog/42-seasonic-vertex-gx-1000.webp",
     "category": "PSU",
     "brand": "Seasonic",
     "specs": {
@@ -876,7 +876,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Тишина и запас.",
     "price": "21990.00",
     "stock": 7,
-    "imageUrl": "/products/catalog/43-be-quiet-straight-power-12-1000w.jpg",
+    "imageUrl": "/products/catalog/43-be-quiet-straight-power-12-1000w.webp",
     "category": "PSU",
     "brand": "be quiet!",
     "specs": {
@@ -895,7 +895,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Питание для мощной сборки.",
     "price": "13990.00",
     "stock": 11,
-    "imageUrl": "/products/catalog/44-msi-mpg-a850g-pcie5.jpg",
+    "imageUrl": "/products/catalog/44-msi-mpg-a850g-pcie5.webp",
     "category": "PSU",
     "brand": "MSI",
     "specs": {
@@ -914,7 +914,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Мощность в компактном формате.",
     "price": "27990.00",
     "stock": 5,
-    "imageUrl": "/products/catalog/45-asus-rog-loki-1000w-platinum.jpg",
+    "imageUrl": "/products/catalog/45-asus-rog-loki-1000w-platinum.webp",
     "category": "PSU",
     "brand": "ASUS",
     "specs": {
@@ -933,7 +933,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Собрано и протестировано Corsair.",
     "price": "449000.00",
     "stock": 3,
-    "imageUrl": "/products/catalog/46-corsair-vengeance-i8200.jpg",
+    "imageUrl": "/products/catalog/46-corsair-vengeance-i8200.webp",
     "category": "PREBUILT",
     "brand": "Corsair",
     "specs": {
@@ -953,7 +953,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Ready to play.",
     "price": "399000.00",
     "stock": 4,
-    "imageUrl": "/products/catalog/47-nzxt-player-three.jpg",
+    "imageUrl": "/products/catalog/47-nzxt-player-three.webp",
     "category": "PREBUILT",
     "brand": "NZXT",
     "specs": {
@@ -973,7 +973,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Собрано вручную в ORIGIN PC.",
     "price": "799000.00",
     "stock": 2,
-    "imageUrl": "/products/catalog/48-origin-pc-millennium.jpg",
+    "imageUrl": "/products/catalog/48-origin-pc-millennium.webp",
     "category": "PREBUILT",
     "brand": "ORIGIN PC",
     "specs": {
@@ -993,7 +993,7 @@ const demoProducts: DemoProduct[] = [
     "tagline": "Проверенная конфигурация.",
     "price": "329000.00",
     "stock": 5,
-    "imageUrl": "/products/catalog/49-corsair-vengeance-i7500.jpg",
+    "imageUrl": "/products/catalog/49-corsair-vengeance-i7500.webp",
     "category": "PREBUILT",
     "brand": "Corsair",
     "specs": {
