@@ -2,7 +2,7 @@ export const E2E_BASE_URL = process.env['E2E_BASE_URL'] ?? 'http://127.0.0.1:517
 
 export const E2E_DATABASE_URL =
   process.env['E2E_DATABASE_URL'] ??
-  'postgresql://store:store_dev_password@127.0.0.1:5433/online_store_e2e?schema=public'
+  'postgresql://store:store_test_password@127.0.0.1:5434/online_store_e2e?schema=public'
 
 export const E2E_ADMIN_EMAIL = process.env['E2E_ADMIN_EMAIL'] ?? 'e2e-admin@example.test'
 export const E2E_ADMIN_PASSWORD = process.env['E2E_ADMIN_PASSWORD'] ?? 'E2eAdminPassword-2026!'

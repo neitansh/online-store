@@ -41,7 +41,7 @@ test('сценарий 1: регистрация, корзина, заказ, и
     await expect(page.getByRole('heading', { name: 'Корзина' })).toBeVisible()
     await expect(page.getByText(productName).first()).toBeVisible()
     await page.getByRole('button', { name: 'Увеличить количество' }).click()
-    await expect(page.getByText('Товаров: 2 ·', { exact: false })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Корзина, товаров: 2' })).toBeVisible()
   })
 
   let orderId = ''
@@ -88,7 +88,7 @@ test('сценарий 1: регистрация, корзина, заказ, и
     await expect(page.getByText(email, { exact: true })).toBeVisible()
 
     await page.goto('/cart')
-    await expect(page.getByText('Товаров: 1 ·', { exact: false })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Корзина, товаров: 1' })).toBeVisible()
   })
 
   await test.step('выходит из аккаунта', async () => {
