@@ -3,3 +3,4 @@ fd1b9f6c2b6495393c26880278962ca61824120c:apps/backend/test/security-env.test.ts:
 fd1b9f6c2b6495393c26880278962ca61824120c:apps/backend/test/security-auth.test.ts:generic-api-key:21
 fd1b9f6c2b6495393c26880278962ca61824120c:apps/backend/test/validation-schemas-cart-orders.test.ts:generic-api-key:249
 fd1b9f6c2b6495393c26880278962ca61824120c:apps/backend/test/validation-endpoints-public.test.ts:generic-api-key:19
+9656b53f57466f1a51f154158d3c6f8e98d5208d:apps/backend/src/models/validation/auth.ts:generic-api-key:21
