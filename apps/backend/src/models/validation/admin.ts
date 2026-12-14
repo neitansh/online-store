@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { PRODUCT_CATEGORIES } from '../catalog.ts'
+import { PRODUCT_SORTS } from './catalog.ts'
 import { moneySchema, paginationShape } from './common.ts'
 
 /**
@@ -86,6 +87,16 @@ export const adminProductUpdateSchema = z
     message: 'Нужно передать хотя бы одно поле для обновления',
   })
 
+export const ADMIN_PRODUCT_STATUSES = ['all', 'active', 'inactive'] as const
+
+export const adminProductListQuerySchema = z.strictObject({
+  ...paginationShape,
+  status: z.enum(ADMIN_PRODUCT_STATUSES).default('all'),
+  q: z.string().trim().min(1, 'Поисковый запрос не может быть пустым').max(255).optional(),
+  category: z.enum(PRODUCT_CATEGORIES).optional(),
+  sort: z.enum(PRODUCT_SORTS).default('newest'),
+})
+
 export const adminUserListQuerySchema = z.strictObject({
   ...paginationShape,
   q: z.string().trim().min(1, 'Поисковый запрос не может быть пустым').max(255).optional(),
@@ -97,5 +108,7 @@ export const adminRoleSchema = z.strictObject({
 
 export type AdminProductCreateBody = z.infer<typeof adminProductCreateSchema>
 export type AdminProductUpdateBody = z.infer<typeof adminProductUpdateSchema>
+export type AdminProductListQuery = z.infer<typeof adminProductListQuerySchema>
+export type AdminProductStatus = (typeof ADMIN_PRODUCT_STATUSES)[number]
 export type AdminUserListQuery = z.infer<typeof adminUserListQuerySchema>
 export type AdminRoleBody = z.infer<typeof adminRoleSchema>

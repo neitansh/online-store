@@ -10,9 +10,19 @@ import {
   type AdminProductUpdateBody,
   type IdParam,
 } from '#/models/schemas'
-import { deleteAdminProduct, updateAdminProduct } from '#/services/admin.service'
+import {
+  deleteAdminProduct,
+  getProductsForAdmin,
+  updateAdminProduct,
+} from '#/services/admin.service'
 
 export const middleware: RequestHandler[] = [requireAuth, requireRole('ADMIN')]
+
+const getHandler: RequestHandler = async (req, res) => {
+  const { id } = validatedParams<IdParam>(req)
+  const product = await getProductsForAdmin(id)
+  sendSuccess(res, { product })
+}
 
 const updateHandler: RequestHandler = async (req, res) => {
   const { id } = validatedParams<IdParam>(req)
@@ -28,9 +38,11 @@ const deleteHandler: RequestHandler = async (req, res) => {
 }
 
 export const validation: RouteValidation = {
+  GET: { params: idParamSchema },
   PATCH: { params: idParamSchema, body: adminProductUpdateSchema },
   DELETE: { params: idParamSchema },
 }
 
+export const GET: RequestHandler = getHandler
 export const PATCH: RequestHandler = updateHandler
 export const DELETE: RequestHandler = deleteHandler

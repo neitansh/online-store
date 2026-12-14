@@ -23,6 +23,7 @@ import {
 } from '#/repositories/admin.repository'
 import {
   createProduct,
+  findAdminPage,
   findAdminProductById,
   softDeleteProduct,
   updateProduct,
@@ -112,6 +113,24 @@ export async function getProductsForAdmin(id: string): Promise<ProductDto> {
   }
 
   return toProductDto(product)
+}
+
+export async function getAdminProducts(query: {
+  limit: number
+  offset: number
+  status: 'all' | 'active' | 'inactive'
+  q?: string | undefined
+  category?: string | undefined
+  sort?: 'newest' | 'price_asc' | 'price_desc' | 'name' | undefined
+}) {
+  const page = await findAdminPage(query)
+
+  return {
+    items: page.items.map(toProductDto),
+    total: page.total,
+    limit: query.limit,
+    offset: query.offset,
+  }
 }
 
 export async function createAdminProduct(input: {

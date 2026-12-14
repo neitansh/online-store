@@ -3,8 +3,6 @@ import { randomUUID } from 'node:crypto'
 import request from 'supertest'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-process.env['DATABASE_URL'] ??=
-  'postgresql://store:store_dev_password@127.0.0.1:5433/online_store?schema=public'
 process.env['SESSION_SECRET'] ??= 'test-session-secret-value-32-chars-min'
 process.env['NODE_ENV'] ??= 'test'
 process.env['COOKIE_SECURE'] ??= 'false'
@@ -20,7 +18,7 @@ const runId = randomUUID().replace(/-/g, '').slice(0, 12)
 const userIds: string[] = []
 const productIds: string[] = []
 
-const PASSWORD = 'password123'
+const PASSWORD = 'TestPassword-2026!'
 const INVALID_CREDENTIALS = 'Неверный email или пароль'
 
 interface TestSession {
@@ -124,6 +122,8 @@ describe('Доступ к административному API', () => {
       await user.agent.get('/api/v1/admin/stats'),
       await user.agent.get('/api/v1/admin/users'),
       await user.agent.get('/api/v1/admin/orders'),
+      await user.agent.get('/api/v1/admin/products'),
+      await user.agent.get(`/api/v1/admin/products/${target.userId}`),
       await user.agent
         .post('/api/v1/admin/products')
         .set('X-CSRF-Token', user.token)
@@ -279,6 +279,53 @@ describe('Администрирование товаров', () => {
     )
     expect(hiddenSearch.status).toBe(200)
     expect(hiddenSearch.body.data.total).toBe(0)
+
+    // Админский API видит скрытые товары, позволяет их редактировать и восстановить.
+    const adminAll = await admin.agent.get(
+      `/api/v1/admin/products?status=all&q=${encodeURIComponent(updatedName)}`,
+    )
+    expect(adminAll.status).toBe(200)
+    expect(adminAll.body.data.items.map((item: { id: string }) => item.id)).toContain(productId)
+
+    const adminInactive = await admin.agent.get(
+      `/api/v1/admin/products?status=inactive&q=${encodeURIComponent(updatedName)}`,
+    )
+    expect(adminInactive.status).toBe(200)
+    expect(adminInactive.body.data.items.map((item: { id: string }) => item.id)).toContain(productId)
+
+    const adminActive = await admin.agent.get(
+      `/api/v1/admin/products?status=active&q=${encodeURIComponent(updatedName)}`,
+    )
+    expect(adminActive.status).toBe(200)
+    expect(adminActive.body.data.items.map((item: { id: string }) => item.id)).not.toContain(
+      productId,
+    )
+
+    const adminHiddenDetail = await admin.agent.get(`/api/v1/admin/products/${productId}`)
+    expect(adminHiddenDetail.status).toBe(200)
+    expect(adminHiddenDetail.body.data.product).toMatchObject({ id: productId, isActive: false })
+
+    const editHidden = await admin.agent
+      .patch(`/api/v1/admin/products/${productId}`)
+      .set('X-CSRF-Token', admin.token)
+      .send({ stock: 9 })
+
+    expect(editHidden.status).toBe(200)
+    expect(editHidden.body.data.product).toMatchObject({ stock: 9, isActive: false })
+    expect((await readProduct(productId)).isActive).toBe(false)
+
+    const restored = await admin.agent
+      .patch(`/api/v1/admin/products/${productId}`)
+      .set('X-CSRF-Token', admin.token)
+      .send({ isActive: true })
+
+    expect(restored.status).toBe(200)
+    expect(restored.body.data.product.isActive).toBe(true)
+    expect((await readProduct(productId)).isActive).toBe(true)
+
+    const publicAgain = await request(app).get(`/api/v1/products/${productId}`)
+    expect(publicAgain.status).toBe(200)
+    expect(publicAgain.body.data.product.isActive).toBe(true)
   })
 
   it('отдаёт 404 на несуществующий товар и 422 на невалидные поля', async () => {

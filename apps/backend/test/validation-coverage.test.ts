@@ -41,7 +41,7 @@ describe('покрытие валидацией: зарегистрирован�
   it('каждый маршрут имеет validation middleware перед контроллером', async () => {
     const routes = await discoverRoutes(apiDir)
 
-    expect(routes.length).toBe(28)
+    expect(routes.length).toBe(30)
 
     for (const route of routes) {
       const index = route.handlers.findIndex(isValidationMiddleware)

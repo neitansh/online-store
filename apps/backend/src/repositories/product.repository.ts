@@ -38,37 +38,201 @@ export interface ProductPage {
   total: number
 }
 
-export async function findActivePage(query: ProductQuery): Promise<ProductPage> {
-  const search = query.q
-  const where = {
-    isActive: true,
-    ...(query.category ? { category: query.category } : {}),
-    ...(query.brand ? { brand: { equals: query.brand, mode: 'insensitive' as const } } : {}),
-    ...(query.inStock ? { stock: { gt: 0 } } : {}),
-    ...((query.minPrice || query.maxPrice) ? {
-      price: {
-        ...(query.minPrice ? { gte: new Prisma.Decimal(query.minPrice) } : {}),
-        ...(query.maxPrice ? { lte: new Prisma.Decimal(query.maxPrice) } : {}),
-      },
-    } : {}),
-    ...(search
-      ? {
-          OR: [
-            { name: { contains: search, mode: 'insensitive' as const } },
-            { description: { contains: search, mode: 'insensitive' as const } },
-          ],
-        }
-      : {}),
+interface ProductPageItemRow {
+  id: string
+  name: string
+  description: string | null
+  price: ProductSource['price']
+  imageUrl: string | null
+  stock: number
+  isActive: boolean
+  category: string
+  brand: string | null
+  tagline: string | null
+  specs: unknown
+  isFeatured: boolean
+  createdAt: Date
+  updatedAt: Date
+  total: bigint
+}
+
+interface EmptyProductPageRow {
+  id: null
+  total: bigint
+}
+
+type ProductPageRow = ProductPageItemRow | EmptyProductPageRow
+
+function buildProductFilter(query: ProductQuery): Prisma.Sql {
+  const conditions: Prisma.Sql[] = [Prisma.sql`"is_active" = true`]
+
+  if (query.category) {
+    conditions.push(Prisma.sql`"category" = ${query.category}`)
   }
 
-  const orderBy =
+  if (query.brand) {
+    // Prisma использует ILIKE для equals с режимом insensitive; сохраняем семантику.
+    conditions.push(Prisma.sql`"brand" ILIKE ${query.brand}`)
+  }
+
+  if (query.inStock) {
+    conditions.push(Prisma.sql`"stock" > 0`)
+  }
+
+  if (query.minPrice) {
+    conditions.push(Prisma.sql`"price" >= ${query.minPrice}`)
+  }
+
+  if (query.maxPrice) {
+    conditions.push(Prisma.sql`"price" <= ${query.maxPrice}`)
+  }
+
+  if (query.q) {
+    const pattern = `%${query.q}%`
+    conditions.push(Prisma.sql`("name" ILIKE ${pattern} OR "description" ILIKE ${pattern})`)
+  }
+
+  return Prisma.join(conditions, ' AND ')
+}
+
+function buildProductOrder(query: ProductQuery): Prisma.Sql {
+  if (query.sort === 'price_asc') {
+    return Prisma.sql`"price" ASC, "id" ASC`
+  }
+
+  if (query.sort === 'price_desc') {
+    return Prisma.sql`"price" DESC, "id" ASC`
+  }
+
+  if (query.sort === 'name') {
+    return Prisma.sql`"name" ASC, "id" ASC`
+  }
+
+  return Prisma.sql`"created_at" DESC, "id" ASC`
+}
+
+export async function findActivePage(query: ProductQuery): Promise<ProductPage> {
+  const filter = buildProductFilter(query)
+  const orderBy = buildProductOrder(query)
+
+  // Страница и total берутся одним SQL в одном снимке БД: это исключает
+  // отдельные запросы count/COMMIT и не допускает рассинхронизации total и items.
+  const rows = await prisma.$queryRaw<ProductPageRow[]>(
+    Prisma.sql`
+      SELECT
+        p."id",
+        p."name",
+        p."description",
+        p."price",
+        p."image_url" AS "imageUrl",
+        p."stock",
+        p."is_active" AS "isActive",
+        p."category",
+        p."brand",
+        p."tagline",
+        p."specs",
+        p."is_featured" AS "isFeatured",
+        p."created_at" AS "createdAt",
+        p."updated_at" AS "updatedAt",
+        totals."total"
+      FROM (
+        SELECT COUNT(*)::bigint AS "total"
+        FROM "products"
+        WHERE ${filter}
+      ) AS totals
+      LEFT JOIN LATERAL (
+        SELECT
+          "id",
+          "name",
+          "description",
+          "price",
+          "image_url",
+          "stock",
+          "is_active",
+          "category",
+          "brand",
+          "tagline",
+          "specs",
+          "is_featured",
+          "created_at",
+          "updated_at"
+        FROM "products"
+        WHERE ${filter}
+        ORDER BY ${orderBy}
+        LIMIT ${query.limit} OFFSET ${query.offset}
+      ) AS p ON true
+    `,
+  )
+
+  let total = 0
+  const items: ProductSource[] = []
+
+  for (const row of rows) {
+    total = Number(row.total)
+
+    if (row.id === null) {
+      continue
+    }
+
+    items.push({
+      id: row.id,
+      name: row.name,
+      description: row.description,
+      price: row.price,
+      imageUrl: row.imageUrl,
+      stock: row.stock,
+      isActive: row.isActive,
+      category: row.category,
+      brand: row.brand,
+      tagline: row.tagline,
+      specs: row.specs,
+      isFeatured: row.isFeatured,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
+    })
+  }
+
+  return { items, total }
+}
+
+export interface AdminProductQuery {
+  limit: number
+  offset: number
+  status: 'all' | 'active' | 'inactive'
+  q?: string | undefined
+  category?: string | undefined
+  sort?: ProductSort | undefined
+}
+
+export async function findAdminPage(query: AdminProductQuery): Promise<ProductPage> {
+  const where: Prisma.ProductWhereInput = {}
+
+  if (query.status === 'active') {
+    where.isActive = true
+  } else if (query.status === 'inactive') {
+    where.isActive = false
+  }
+
+  if (query.category) {
+    where.category = query.category
+  }
+
+  if (query.q) {
+    where.OR = [
+      { name: { contains: query.q, mode: 'insensitive' } },
+      { description: { contains: query.q, mode: 'insensitive' } },
+      { brand: { contains: query.q, mode: 'insensitive' } },
+    ]
+  }
+
+  const orderBy: Prisma.ProductOrderByWithRelationInput[] =
     query.sort === 'price_asc'
-      ? [{ price: 'asc' as const }, { id: 'asc' as const }]
+      ? [{ price: 'asc' }, { id: 'asc' }]
       : query.sort === 'price_desc'
-        ? [{ price: 'desc' as const }, { id: 'asc' as const }]
+        ? [{ price: 'desc' }, { id: 'asc' }]
         : query.sort === 'name'
-          ? [{ name: 'asc' as const }, { id: 'asc' as const }]
-          : [{ createdAt: 'desc' as const }, { id: 'asc' as const }]
+          ? [{ name: 'asc' }, { id: 'asc' }]
+          : [{ createdAt: 'desc' }, { id: 'asc' }]
 
   const [items, total] = await prisma.$transaction([
     prisma.product.findMany({
@@ -90,7 +254,6 @@ export async function findActiveById(id: string): Promise<ProductSource | null> 
     select: productSelect,
   })
 }
-
 
 export async function findAdminProductById(id: string): Promise<ProductSource | null> {
   return prisma.product.findUnique({
