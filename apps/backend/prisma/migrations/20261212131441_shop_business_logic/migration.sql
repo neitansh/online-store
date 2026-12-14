@@ -4,8 +4,21 @@
   - Added the required column `product_name_snapshot` to the `order_items` table without a default value. This is not possible if the table is not empty.
 
 */
--- AlterTable
-ALTER TABLE "order_items" ADD COLUMN     "product_name_snapshot" VARCHAR(255) NOT NULL;
+-- AlterTable: добавляем nullable, заполняем исторические позиции из каталога
+-- и только затем включаем NOT NULL — миграция безопасна для непустой БД.
+ALTER TABLE "order_items" ADD COLUMN "product_name_snapshot" VARCHAR(255);
+
+UPDATE "order_items" AS oi
+SET "product_name_snapshot" = COALESCE(NULLIF(BTRIM(p."name"), ''), 'Товар')
+FROM "products" AS p
+WHERE p."id" = oi."product_id"
+  AND oi."product_name_snapshot" IS NULL;
+
+UPDATE "order_items"
+SET "product_name_snapshot" = 'Товар'
+WHERE "product_name_snapshot" IS NULL;
+
+ALTER TABLE "order_items" ALTER COLUMN "product_name_snapshot" SET NOT NULL;
 
 -- CreateTable
 CREATE TABLE "idempotency_keys" (

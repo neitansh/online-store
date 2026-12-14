@@ -21,6 +21,7 @@ import argon2 from 'argon2'
 import { PrismaPg } from '@prisma/adapter-pg'
 
 import { PrismaClient } from '../src/generated/prisma/client.ts'
+import { passwordSchema } from '../src/models/validation/auth.ts'
 
 config({ path: ['../../.env', '.env'], quiet: true })
 
@@ -1032,14 +1033,12 @@ async function seedProducts(): Promise<number> {
         name: product.name,
         description: product.description,
         imageUrl: product.imageUrl,
-        price: product.price,
         stock: product.stock,
         category: product.category,
         brand: product.brand,
         tagline: product.tagline,
         specs: product.specs,
         isFeatured: product.isFeatured,
-        isActive: true,
       },
     })
   }
@@ -1058,8 +1057,11 @@ async function seedAdmin(): Promise<'created' | 'updated' | 'skipped'> {
     return 'skipped'
   }
 
-  if (password.length < 12) {
-    throw new Error('SEED_ADMIN_PASSWORD должен содержать не менее 12 символов')
+  const passwordResult = passwordSchema.safeParse(password)
+  if (!passwordResult.success) {
+    throw new Error(
+      `SEED_ADMIN_PASSWORD: ${passwordResult.error.issues[0]?.message ?? 'некорректный пароль'}`,
+    )
   }
 
   const passwordHash = await argon2.hash(password, {

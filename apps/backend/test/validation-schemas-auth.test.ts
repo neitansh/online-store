@@ -131,19 +131,26 @@ describe('registerSchema', () => {
     }
   })
 
-  it.each([7, 129])('отклоняет password длиной %i', (length) => {
-    const password = 'a'.repeat(length)
+  it.each([11, 129])('отклоняет password длиной %i', (length) => {
+    const password = 'aB3!'.repeat(Math.ceil(length / 4)).slice(0, length)
 
     expectInvalidAt(registerSchema.safeParse({ email: VALID_EMAIL, password }), 'password')
   })
 
-  it.each([8, 128])('принимает password длиной %i', (length) => {
-    const password = 'a'.repeat(length)
+  it.each([12, 128])('принимает password длиной %i', (length) => {
+    const password = 'StrongPass-2026!'.repeat(10).slice(0, length)
     const result = registerSchema.safeParse({ email: VALID_EMAIL, password })
 
     expect(result.success).toBe(true)
     expect(result.success ? result.data.password : null).toBe(password)
   })
+
+  it.each(['123456789012', 'password1234', 'PASSWORD1234', 'aaaaaaaaaaaa'])(
+    'отклоняет распространённый/очевидно слабый password: %s',
+    (password) => {
+      expectInvalidAt(registerSchema.safeParse({ email: VALID_EMAIL, password }), 'password')
+    },
+  )
 
   it('отклоняет пустой password', () => {
     expectInvalidAt(registerSchema.safeParse({ email: VALID_EMAIL, password: '' }), 'password')

@@ -15,6 +15,7 @@ import { config } from 'dotenv'
 import { PrismaPg } from '@prisma/adapter-pg'
 
 import { PrismaClient } from '../src/generated/prisma/client.ts'
+import { passwordSchema } from '../src/models/validation/auth.ts'
 
 config({ path: ['../../.env', '.env'], quiet: true })
 
@@ -31,8 +32,9 @@ if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
   fail('задайте корректный ADMIN_EMAIL')
 }
 
-if (password.length < 12 || password.length > 128) {
-  fail('ADMIN_PASSWORD должен содержать от 12 до 128 символов')
+const passwordResult = passwordSchema.safeParse(password)
+if (!passwordResult.success) {
+  fail(`ADMIN_PASSWORD: ${passwordResult.error.issues[0]?.message ?? 'некорректный пароль'}`)
 }
 
 const connectionString = process.env['DATABASE_URL']
