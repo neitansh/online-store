@@ -33,6 +33,7 @@ coverage/
 test-results/
 playwright-report/
 blob-report/
+.gigatool/
 !.env.production.example
 
 # Локальные инструкции AI-агентов не публикуются
