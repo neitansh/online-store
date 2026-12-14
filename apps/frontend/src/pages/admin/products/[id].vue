@@ -10,8 +10,7 @@ import UiAlert from '@/components/UiAlert.vue'
 import { toApiClientError } from '@/lib/api-client'
 import { describeError } from '@/lib/error-message'
 import type { UiError } from '@/lib/error-message'
-import { updateProduct } from '@/services/admin.service'
-import { fetchProduct } from '@/services/products.service'
+import { fetchAdminProduct, updateProduct } from '@/services/admin.service'
 import { useAdminProductsStore } from '@/stores/admin-products'
 import type { AdminProductInput, ProductDto } from '@/types/api'
 import type { RequestState } from '@/types/request'
@@ -34,24 +33,20 @@ const productId = computed(() => {
 })
 
 async function load(): Promise<void> {
-  const cached = store.findById(productId.value)
-  if (cached) {
-    product.value = cached
-    state.value = 'success'
-    return
-  }
-
   controller?.abort()
-  controller = new AbortController()
+  const request = new AbortController()
+  controller = request
   state.value = 'loading'
   loadError.value = null
 
   try {
-    product.value = await fetchProduct(productId.value, controller.signal)
+    const loaded = await fetchAdminProduct(productId.value, request.signal)
+    if (request.signal.aborted) return
+    product.value = loaded
     state.value = 'success'
   } catch (caught) {
     const apiError = toApiClientError(caught)
-    if (apiError.isCanceled) {
+    if (apiError.isCanceled || request.signal.aborted) {
       return
     }
 
@@ -96,7 +91,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="shell flex flex-col gap-10 py-10 sm:py-14">
     <header class="flex flex-col gap-2">
-      <h1 class="display text-[clamp(2.2rem,4.6vw,4rem)]">Редактирование товара</h1>
+      <h1 class="display text-[clamp(1.35rem,6vw,4rem)]">Редактирование товара</h1>
       <p class="text-sm text-steel">Изменения применяются к карточке в каталоге.</p>
     </header>
 
@@ -104,7 +99,7 @@ onBeforeUnmount(() => {
 
     <div
       v-if="state === 'loading'"
-      class="h-64 animate-pulse rounded-none bg-slate-200"
+      class="h-64 animate-pulse rounded-none bg-paper-deep"
       aria-busy="true"
     ></div>
 
@@ -115,17 +110,16 @@ onBeforeUnmount(() => {
       :code="loadError.code"
       :request-id="loadError.requestId"
     >
-      <p class="text-xs">
-        Карточки со статусом «Скрыт» недоступны через публичный API — открывайте их из списка
-        товаров админки.
-      </p>
-      <button
-        type="button"
-        class="mt-2 rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
-        @click="router.push('/admin/products')"
-      >
-        К списку товаров
-      </button>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="btn-secondary" @click="load">Повторить</button>
+        <button
+          type="button"
+          class="min-h-11 rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
+          @click="router.push('/admin/products')"
+        >
+          К списку товаров
+        </button>
+      </div>
     </UiAlert>
 
     <ProductForm

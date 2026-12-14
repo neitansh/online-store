@@ -21,7 +21,7 @@ async function handleLogout(): Promise<void> {
 
 <template>
   <div class="shell py-10 sm:py-16">
-    <header class="border-b border-ink/15 pb-6"><h1 class="display mt-3 text-[clamp(3rem,7vw,7rem)]">Аккаунт.</h1></header>
+    <header class="border-b border-ink/15 pb-6"><h1 class="display mt-3 text-[clamp(2.25rem,7vw,7rem)]">Аккаунт.</h1></header>
     <div v-if="user" class="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
       <section class="lg:col-span-7">
         <dl class="grid gap-px border border-line bg-line sm:grid-cols-2">
@@ -41,7 +41,7 @@ async function handleLogout(): Promise<void> {
           </div>
           <button
             type="button"
-            class="group inline-flex min-h-10 items-center gap-2 border border-line px-4 py-2.5 text-[10px] uppercase tracking-[0.14em] text-steel transition-colors hover:border-error/55 hover:text-error disabled:cursor-not-allowed"
+            class="group inline-flex min-h-11 items-center gap-2 border border-line px-4 py-2.5 text-[10px] uppercase tracking-[0.14em] text-steel transition-colors hover:border-error/55 hover:text-error disabled:cursor-not-allowed"
             :disabled="loading"
             @click="handleLogout"
           >

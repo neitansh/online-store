@@ -15,6 +15,9 @@ export type ErrorCode =
   | 'OUT_OF_STOCK'
   | 'IDEMPOTENCY_CONFLICT'
   | 'INVALID_ORDER_STATUS'
+  | 'CSRF_TOKEN_INVALID'
+  | 'CSRF_ORIGIN_MISMATCH'
+  | 'CSRF_CROSS_SITE'
 
 export type ClientErrorCode = 'INVALID_RESPONSE' | 'NETWORK_ERROR' | 'TIMEOUT' | 'CANCELED'
 
@@ -219,3 +222,12 @@ export interface AdminProductInput {
 }
 
 export type AdminProductUpdateInput = Partial<AdminProductInput>
+
+export type AdminProductStatus = 'all' | 'active' | 'inactive'
+
+export interface AdminProductListQuery {
+  limit?: number
+  offset?: number
+  status?: AdminProductStatus
+  q?: string
+}

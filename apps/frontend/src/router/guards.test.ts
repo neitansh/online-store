@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { isAdminRoute, isAuthPage, requiresAuth, safeRedirect } from '@/router/guards'
+import { LOGIN_PATH, isAdminRoute, isAuthPage, loginRedirect, requiresAuth, safeRedirect } from '@/router/guards'
 
 describe('router guards', () => {
   it('закрывает auth-маршруты для гостя', () => {
@@ -30,6 +30,13 @@ describe('router guards', () => {
     expect(isAuthPage('/auth/login')).toBe(true)
     expect(isAuthPage('/auth/register')).toBe(true)
     expect(isAuthPage('/authorization')).toBe(false)
+  })
+
+  it('loginRedirect сохраняет текущий маршрут с фильтрами и страницей', () => {
+    expect(loginRedirect('/products?category=GPU&page=2&q=rtx')).toEqual({
+      path: LOGIN_PATH,
+      query: { redirect: '/products?category=GPU&page=2&q=rtx' },
+    })
   })
 
   it('пропускает только внутренние redirect и не открывает открытый редирект', () => {

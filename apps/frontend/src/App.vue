@@ -24,7 +24,7 @@ watch(
 </script>
 
 <template>
-  <div class="flex min-h-svh flex-col bg-paper">
+  <div class="flex min-h-svh flex-col bg-paper pt-[var(--header-height)]">
     <SiteHeader />
     <main class="min-h-[calc(100svh-var(--header-height))] flex-1">
       <RouterView v-slot="{ Component }">

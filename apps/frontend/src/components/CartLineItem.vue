@@ -37,17 +37,17 @@ function remove(): void {
           <RouterLink :to="`/products/${item.productId}`" class="mt-1 block font-display text-xl uppercase tracking-[-0.04em] hover:text-copper">{{ item.name }}</RouterLink>
           <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.12em]" :class="item.stock > 0 ? 'text-success' : 'text-error'">{{ item.stock > 0 ? `в наличии ${item.stock}` : 'нет в наличии' }}</p>
         </div>
-        <button type="button" class="text-[10px] uppercase tracking-[0.12em] text-steel underline decoration-line underline-offset-4 hover:text-error disabled:opacity-40" :disabled="clearing" :aria-disabled="locked" @click="remove">Удалить</button>
+        <button type="button" class="inline-flex min-h-11 items-center text-[10px] uppercase tracking-[0.12em] text-steel underline decoration-line underline-offset-4 hover:text-error disabled:opacity-40" :disabled="clearing" :aria-disabled="locked" @click="remove">Удалить</button>
       </div>
       <div class="flex items-end justify-between gap-4">
         <div class="inline-flex items-center border border-line">
-          <button type="button" class="grid h-9 w-9 place-items-center text-base disabled:opacity-30" :disabled="clearing || item.quantity <= 1" :aria-disabled="locked" :aria-label="`Уменьшить количество: ${item.name}`" @click="change(-1)">−</button>
-          <span class="relative grid h-9 w-9 place-items-center overflow-hidden border-x border-line font-mono text-xs">
+          <button type="button" class="grid h-11 w-11 place-items-center text-base disabled:opacity-30" :disabled="clearing || item.quantity <= 1" :aria-disabled="locked" :aria-label="`Уменьшить количество: ${item.name}`" @click="change(-1)">−</button>
+          <span class="relative grid h-11 w-11 place-items-center overflow-hidden border-x border-line font-mono text-xs">
             <Transition name="quantity" mode="out-in">
               <span :key="item.quantity" class="quantity-value">{{ item.quantity }}</span>
             </Transition>
           </span>
-          <button type="button" class="grid h-9 w-9 place-items-center text-base disabled:opacity-30" :disabled="clearing || item.quantity >= maxQuantity" :aria-disabled="locked" :aria-label="`Увеличить количество: ${item.name}`" @click="change(1)">+</button>
+          <button type="button" class="grid h-11 w-11 place-items-center text-base disabled:opacity-30" :disabled="clearing || item.quantity >= maxQuantity" :aria-disabled="locked" :aria-label="`Увеличить количество: ${item.name}`" @click="change(1)">+</button>
         </div>
         <div class="text-right">
           <p class="font-mono text-base"><AnimatedNumber :value="item.lineTotal" :format="formatMoney" /></p>

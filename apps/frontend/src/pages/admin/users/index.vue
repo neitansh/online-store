@@ -120,7 +120,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="shell flex flex-col gap-10 py-10 sm:py-14">
     <header class="flex flex-wrap items-baseline justify-between gap-2">
-      <h1 class="display text-[clamp(2.2rem,4.6vw,4rem)]">Пользователи</h1>
+      <h1 class="display text-[clamp(1.35rem,6vw,4rem)]">Пользователи</h1>
       <p class="text-sm text-steel">Всего: {{ total }}</p>
     </header>
 
@@ -135,7 +135,7 @@ onBeforeUnmount(() => {
     />
 
     <div v-if="isInitialLoading" class="space-y-3" aria-busy="true">
-      <div v-for="index in 4" :key="index" class="h-14 animate-pulse rounded-none bg-slate-200"></div>
+      <div v-for="index in 4" :key="index" class="h-14 animate-pulse rounded-none bg-paper-deep"></div>
     </div>
 
     <UiAlert
@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
     >
       <button
         type="button"
-        class="rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
+        class="min-h-11 rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
         @click="load"
       >
         Повторить
@@ -162,9 +162,9 @@ onBeforeUnmount(() => {
 
     <template v-else-if="users.length > 0">
       <ul class="divide-y divide-line rounded-none border border-line bg-paper" :aria-busy="isLoading">
-        <li v-for="user in users" :key="user.id" class="flex flex-wrap items-center gap-3 p-3">
+        <li v-for="user in users" :key="user.id" class="flex flex-col gap-3 p-3 sm:flex-row sm:flex-wrap sm:items-center">
           <div class="flex min-w-0 flex-1 flex-col">
-            <span class="truncate text-sm font-medium text-ink">
+            <span class="break-all text-sm font-medium text-ink">
               {{ user.email }}
               <span v-if="isSelf(user)" class="text-xs text-steel">(вы)</span>
             </span>
@@ -173,9 +173,9 @@ onBeforeUnmount(() => {
             </span>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex w-full items-center gap-2 sm:w-auto">
             <UiSelect
-              class="min-w-24"
+              class="min-w-0 flex-1 sm:flex-none"
               :model-value="draftRole(user)"
               :options="roleOptions"
               variant="compact"
@@ -186,7 +186,7 @@ onBeforeUnmount(() => {
 
             <button
               type="button"
-              class="min-w-28 justify-center whitespace-nowrap rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:border-copper hover:text-copper"
+              class="min-h-11 min-w-28 justify-center whitespace-nowrap rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:border-copper hover:text-copper disabled:opacity-45 lg:min-h-0"
               :disabled="isSelf(user) || draftRole(user) === user.role || pendingId === user.id"
               @click="applyRole(user)"
             >

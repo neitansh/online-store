@@ -1,6 +1,7 @@
 import { apiRequest } from '@/lib/api-client'
 import type {
   AdminProductInput,
+  AdminProductListQuery,
   AdminProductUpdateInput,
   AdminStatsDto,
   AdminUserListDto,
@@ -8,6 +9,8 @@ import type {
   OrderListDto,
   OrderListQuery,
   OrderResponse,
+  ProductDto,
+  ProductListDto,
   ProductResponse,
   UserDto,
   UserResponse,
@@ -28,6 +31,33 @@ function toParams(query: AdminListQuery): Record<string, string | number> {
   if (query.q !== undefined && query.q.length > 0) params.q = query.q
 
   return params
+}
+
+export function fetchAdminProducts(
+  query: AdminProductListQuery = {},
+  signal?: AbortSignal,
+): Promise<ProductListDto> {
+  const params: Record<string, string | number> = {}
+
+  if (query.limit !== undefined) params.limit = query.limit
+  if (query.offset !== undefined) params.offset = query.offset
+  if (query.status !== undefined) params.status = query.status
+  if (query.q !== undefined && query.q.length > 0) params.q = query.q
+
+  return apiRequest<ProductListDto>({ url: '/admin/products', method: 'GET', params, signal })
+}
+
+export async function fetchAdminProduct(
+  id: string,
+  signal?: AbortSignal,
+): Promise<ProductDto> {
+  const response = await apiRequest<ProductResponse>({
+    url: `/admin/products/${encodeURIComponent(id)}`,
+    method: 'GET',
+    signal,
+  })
+
+  return response.product
 }
 
 export async function createProduct(

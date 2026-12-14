@@ -29,10 +29,10 @@ const selectedLabel = computed(() => props.options.find((option) => option.value
 const rootClass = computed(() => (props.variant === 'field' ? 'relative block w-full' : 'relative inline-block max-w-full'))
 const triggerClass = computed(() => {
   if (props.variant === 'minimal') {
-    return 'flex w-full items-center justify-between gap-2 border-b border-ink/30 py-2 text-left text-[10px] uppercase tracking-[0.12em] text-ink transition-colors hover:border-ink disabled:cursor-not-allowed'
+    return 'flex min-h-11 w-full items-center justify-between gap-2 border-b border-ink/30 py-2 text-left text-[10px] uppercase tracking-[0.12em] text-ink transition-colors hover:border-ink disabled:cursor-not-allowed lg:min-h-0'
   }
   if (props.variant === 'compact') {
-    return 'flex w-full items-center justify-between gap-2 border border-line bg-paper px-2.5 py-1.5 text-left text-sm text-ink transition-colors hover:border-ink disabled:cursor-not-allowed'
+    return 'flex min-h-11 w-full items-center justify-between gap-2 border border-line bg-paper px-2.5 py-2 text-left text-sm text-ink transition-colors hover:border-ink disabled:cursor-not-allowed lg:min-h-0 sm:py-1.5'
   }
   return 'flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-line bg-transparent px-4 py-3 text-left text-sm text-ink transition-colors hover:border-ink disabled:cursor-not-allowed'
 })
@@ -202,7 +202,7 @@ onBeforeUnmount(() => {
           role="option"
           tabindex="-1"
           :aria-selected="option.value === props.modelValue"
-          class="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors"
+          class="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors"
           :class="option.value === props.modelValue ? 'bg-ink text-paper' : 'text-ink hover:bg-paper-deep'"
           @click="selectOption(index)"
         >

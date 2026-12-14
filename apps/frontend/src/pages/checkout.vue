@@ -49,6 +49,11 @@ async function submit(): Promise<void> {
   }
 }
 
+function reloadCart(): void {
+  if (state.value === 'loading') return
+  void cart.load()
+}
+
 onMounted(() => {
   if (state.value !== 'loading') void cart.load()
 })
@@ -57,26 +62,28 @@ onMounted(() => {
 <template>
   <div class="shell py-10 sm:py-16">
     <header class="border-b border-ink/15 pb-6">
-      <h1 class="display mt-3 text-[clamp(2.8rem,6.5vw,6.5rem)]">Оформление.</h1>
+      <h1 class="display mt-3 text-[clamp(1.6rem,6.5vw,6.5rem)]">Оформление.</h1>
     </header>
 
     <div v-if="state === 'loading'" class="mt-8 h-80 animate-pulse bg-paper-deep" aria-busy="true" />
-    <UiAlert v-else-if="state === 'error' && error" class="mt-8" title="Не удалось загрузить заказ" :message="error.message" :code="error.code" :request-id="error.requestId" />
+    <UiAlert v-else-if="state === 'error' && error" class="mt-8" title="Не удалось загрузить заказ" :message="error.message" :code="error.code" :request-id="error.requestId">
+      <button type="button" class="btn-secondary" @click="reloadCart">Повторить</button>
+    </UiAlert>
     <UiEmpty v-else-if="isEmpty" class="mt-8" title="Корзина пуста" description="Добавьте объект перед оформлением заказа.">
       <RouterLink :to="catalogPath" class="btn-primary">В каталог ↗</RouterLink>
     </UiEmpty>
 
     <div v-else class="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <section class="lg:col-span-7">
+      <section class="min-w-0 lg:col-span-7">
         <div class="flex items-center justify-between border-b border-line py-4">
           <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-copper">Состав</p>
-          <RouterLink to="/cart" class="text-[10px] uppercase tracking-[0.12em] text-steel underline underline-offset-4 hover:text-ink">Изменить</RouterLink>
+          <RouterLink to="/cart" class="inline-flex min-h-11 items-center text-[10px] uppercase tracking-[0.12em] text-steel underline underline-offset-4 hover:text-ink">Изменить</RouterLink>
         </div>
         <ul class="border-b border-line">
-          <li v-for="item in items" :key="item.id" class="flex items-center gap-4 border-b border-line py-4 last:border-b-0">
-            <div class="h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-paper-deep"><ProductImage :src="item.imageUrl" :alt="item.name" /></div>
-            <div class="min-w-0 flex-1"><p class="truncate font-display text-base uppercase tracking-[-0.03em]">{{ item.name }}</p><p class="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-steel">{{ item.quantity }} × {{ formatMoney(item.price) }}</p></div>
-            <p class="font-mono text-sm">{{ formatMoney(item.lineTotal) }}</p>
+          <li v-for="item in items" :key="item.id" class="flex items-center gap-3 border-b border-line py-4 last:border-b-0 sm:gap-4">
+            <div class="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-paper-deep sm:h-20 sm:w-24"><ProductImage :src="item.imageUrl" :alt="item.name" /></div>
+            <div class="min-w-0 flex-1"><p class="truncate font-display text-sm uppercase tracking-[-0.03em] sm:text-base">{{ item.name }}</p><p class="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-steel">{{ item.quantity }} × {{ formatMoney(item.price) }}</p></div>
+            <p class="shrink-0 text-right font-mono text-xs sm:text-sm">{{ formatMoney(item.lineTotal) }}</p>
           </li>
         </ul>
 
@@ -84,8 +91,8 @@ onMounted(() => {
           <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-copper">Получатель</p>
         </div>
         <dl class="grid gap-4 py-5 sm:grid-cols-2">
-          <div><dt class="eyebrow">Аккаунт</dt><dd class="select-text mt-2 text-sm">{{ user?.email }}</dd></div>
-          <div><dt class="eyebrow">Идентификатор</dt><dd class="select-text mt-2 font-mono text-xs text-steel">{{ user?.id }}</dd></div>
+          <div><dt class="eyebrow">Аккаунт</dt><dd class="select-text mt-2 break-all text-sm">{{ user?.email }}</dd></div>
+          <div><dt class="eyebrow">Идентификатор</dt><dd class="select-text mt-2 break-all font-mono text-xs text-steel">{{ user?.id }}</dd></div>
         </dl>
         <p class="border-l border-copper pl-4 text-xs leading-5 text-steel">Доставка и оплата согласуются после подтверждения заказа. Сейчас фиксируется состав и стоимость.</p>
 
@@ -97,12 +104,12 @@ onMounted(() => {
         <p class="mt-3 text-[10px] text-steel">Нажимая кнопку, вы подтверждаете состав заказа.</p>
       </section>
 
-      <aside class="lg:col-span-5">
+      <aside class="min-w-0 lg:col-span-5">
         <div class="glass sticky top-24 p-6">
           <p class="eyebrow">Итого</p>
           <div class="mt-5 flex items-end justify-between border-b border-ink/15 pb-4"><span class="text-sm text-steel">Позиции</span><span class="font-mono text-sm"><AnimatedNumber :value="count" :format="formatQuantity" /></span></div>
           <div class="mt-4 flex items-end justify-between"><span class="text-[10px] uppercase tracking-[0.14em] text-steel">Итого</span><span class="font-mono text-3xl"><AnimatedNumber :value="totalAmount" :format="formatMoney" /></span></div>
-          <ul class="mt-6 flex flex-col gap-2 border-t border-ink/15 pt-4 text-[10px] uppercase tracking-[0.1em] text-steel">
+          <ul class="mt-6 flex flex-col gap-2 border-t border-ink/15 pt-4 text-[11px] uppercase tracking-[0.1em] text-steel sm:text-[10px]">
             <li class="flex justify-between"><span>Оплата</span><span class="text-ink">при подтверждении</span></li>
             <li class="flex justify-between"><span>Доставка</span><span class="text-ink">отдельно</span></li>
             <li class="flex justify-between"><span>Сборка</span><span class="text-ink">PC STORE</span></li>

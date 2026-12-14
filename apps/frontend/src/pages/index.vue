@@ -5,6 +5,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import UiAlert from '@/components/UiAlert.vue'
+import UiEmpty from '@/components/UiEmpty.vue'
+import { toApiClientError } from '@/lib/api-client'
 import { CATEGORY_IMAGES, keySpecs } from '@/lib/catalog'
 import { describeError } from '@/lib/error-message'
 import type { UiError } from '@/lib/error-message'
@@ -16,9 +18,19 @@ import type { RequestState } from '@/types/request'
 
 const products = ref<ProductDto[]>([])
 const categories = ref<CategoryDto[]>([])
-const state = ref<RequestState>('idle')
-const error = ref<UiError | null>(null)
-let controller: AbortController | null = null
+const productsState = ref<RequestState>('idle')
+const productsError = ref<UiError | null>(null)
+const categoriesState = ref<RequestState>('idle')
+const categoriesError = ref<UiError | null>(null)
+let productsController: AbortController | null = null
+let categoriesController: AbortController | null = null
+
+const productsPending = computed(
+  () => productsState.value === 'idle' || productsState.value === 'loading',
+)
+const categoriesPending = computed(
+  () => categoriesState.value === 'idle' || categoriesState.value === 'loading',
+)
 
 const builds = computed(() =>
   products.value
@@ -35,30 +47,59 @@ function webpSrc(src: string | null | undefined): string | null {
   return src && /^\/products\/.+\.webp$/i.test(src) ? src : null
 }
 
-async function load(): Promise<void> {
-  controller?.abort()
-  controller = new AbortController()
-  state.value = 'loading'
-  error.value = null
+async function loadProducts(): Promise<void> {
+  productsController?.abort()
+  const request = new AbortController()
+  productsController = request
+  productsState.value = 'loading'
+  productsError.value = null
 
   try {
-    const [productResult, categoryResult] = await Promise.all([
-      fetchProducts({ limit: 100, offset: 0, sort: 'newest' }, controller.signal),
-      fetchCategories(controller.signal),
-    ])
-    products.value = productResult.items
-    categories.value = categoryResult.items
-    state.value = 'success'
+    const result = await fetchProducts(
+      { limit: 100, offset: 0, sort: 'newest' },
+      request.signal,
+    )
+    if (request.signal.aborted) return
+    products.value = result.items
+    productsState.value = 'success'
   } catch (caught) {
-    const apiError = caught as { isCanceled?: boolean }
-    if (apiError.isCanceled) return
-    error.value = describeError(caught)
-    state.value = 'error'
+    const apiError = toApiClientError(caught)
+    if (apiError.isCanceled || request.signal.aborted) return
+    products.value = []
+    productsError.value = describeError(caught)
+    productsState.value = 'error'
   }
 }
 
-onMounted(load)
-onBeforeUnmount(() => controller?.abort())
+async function loadCategories(): Promise<void> {
+  categoriesController?.abort()
+  const request = new AbortController()
+  categoriesController = request
+  categoriesState.value = 'loading'
+  categoriesError.value = null
+
+  try {
+    const result = await fetchCategories(request.signal)
+    if (request.signal.aborted) return
+    categories.value = result.items
+    categoriesState.value = 'success'
+  } catch (caught) {
+    const apiError = toApiClientError(caught)
+    if (apiError.isCanceled || request.signal.aborted) return
+    categories.value = []
+    categoriesError.value = describeError(caught)
+    categoriesState.value = 'error'
+  }
+}
+
+onMounted(() => {
+  void loadProducts()
+  void loadCategories()
+})
+onBeforeUnmount(() => {
+  productsController?.abort()
+  categoriesController?.abort()
+})
 </script>
 
 <template>
@@ -67,7 +108,7 @@ onBeforeUnmount(() => controller?.abort())
       <div class="shell pt-7 sm:pt-10">
         <div class="relative grid min-h-[620px] items-center gap-6 py-8 sm:min-h-[680px] lg:grid-cols-12 lg:py-12">
           <div class="relative z-20 flex flex-col items-start lg:col-span-8">
-            <h1 class="display text-[clamp(2.35rem,9.8vw,8.8rem)] lg:text-[clamp(3.2rem,8.2vw,8.8rem)]">
+            <h1 class="display text-[clamp(1.75rem,9.8vw,8.8rem)] lg:text-[clamp(3.2rem,8.2vw,8.8rem)]">
               Готовые<br />сборки<br /><span class="text-copper">как инструмент.</span>
             </h1>
             <p class="mt-7 max-w-md text-[15px] leading-7 text-steel sm:text-base">
@@ -112,7 +153,7 @@ onBeforeUnmount(() => controller?.abort())
     <section class="border-b border-line">
       <div class="shell grid gap-10 py-16 sm:py-24 lg:grid-cols-12">
         <div class="lg:col-span-9">
-          <p class="display text-[clamp(2rem,4.7vw,5rem)]">
+          <p class="display text-[clamp(1.8rem,4.7vw,5rem)]">
             Не просто компьютер.<br /><span class="text-steel">Инструмент, который не мешает.</span>
           </p>
           <div class="mt-10 grid gap-8 border-t border-line pt-6 sm:grid-cols-2 lg:ml-auto lg:w-2/3">
@@ -127,12 +168,17 @@ onBeforeUnmount(() => controller?.abort())
       <div class="shell py-16 sm:py-24">
         <div class="flex flex-wrap items-end justify-between gap-6 border-b border-paper/15 pb-6">
           <div>
-            <h2 class="display mt-4 text-[clamp(2.8rem,6.5vw,7rem)]">Готовые<br /><span class="text-copper-light">сборки.</span></h2>
+            <h2 class="display mt-4 text-[clamp(2.5rem,6.5vw,7rem)]">Готовые<br /><span class="text-copper-light">сборки.</span></h2>
           </div>
           <RouterLink to="/products?category=PREBUILT" class="btn-ghost border-paper/40 text-paper hover:border-copper-light hover:text-copper-light">Все сборки →</RouterLink>
         </div>
 
-        <div v-if="state === 'loading'" class="mt-8 h-[480px] animate-pulse bg-graphite" aria-busy="true" />
+        <div v-if="productsPending" class="mt-8 h-[480px] animate-pulse bg-graphite" aria-busy="true" />
+        <div v-else-if="productsState === 'error' && productsError" class="mt-8 bg-paper p-2 text-ink">
+          <UiAlert title="Сборки не загрузились" :message="productsError.message" :code="productsError.code" :request-id="productsError.requestId">
+            <button type="button" class="btn-secondary" @click="loadProducts">Повторить</button>
+          </UiAlert>
+        </div>
         <div v-else-if="flagship" class="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-10">
           <RouterLink :to="`/products/${flagship.id}`" class="group relative block min-h-[420px] overflow-hidden rounded-2xl bg-graphite lg:col-span-7 lg:min-h-[620px]">
             <picture class="contents">
@@ -161,9 +207,12 @@ onBeforeUnmount(() => controller?.abort())
             </div>
           </div>
         </div>
+        <div v-else class="mt-8 bg-paper p-2 text-ink">
+          <UiEmpty title="Сборок пока нет" description="Готовые сборки появятся в каталоге позже." />
+        </div>
 
-        <div v-if="builds.length > 1" class="mt-12 grid border-t border-paper/15 sm:grid-cols-2">
-          <RouterLink v-for="(build, index) in builds.slice(1)" :key="build.id" :to="`/products/${build.id}`" class="group flex items-center gap-4 border-b border-paper/15 py-5 sm:odd:border-r sm:odd:pr-8 sm:even:pl-8">
+        <div v-if="productsState === 'success' && builds.length > 1" class="mt-12 grid border-t border-paper/15 sm:grid-cols-2">
+          <RouterLink v-for="(build, index) in builds.slice(1)" :key="build.id" :to="`/products/${build.id}`" class="group flex min-w-0 items-center gap-4 border-b border-paper/15 py-5 sm:odd:border-r sm:odd:pr-8 sm:even:pl-8">
             <span class="font-mono text-[10px] text-paper/35">{{ index + 2 }}</span>
             <picture class="contents">
               <source v-if="webpSrc(build.imageUrl)" :srcset="webpSrc(build.imageUrl) ?? undefined" type="image/webp" />
@@ -183,12 +232,23 @@ onBeforeUnmount(() => controller?.abort())
       <div class="shell py-16 sm:py-24">
         <div class="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-6">
           <div>
-            <h2 class="display mt-4 text-[clamp(2.6rem,6vw,6.4rem)]">Категории.</h2>
+            <h2 class="display mt-4 text-[clamp(1.8rem,6vw,6.4rem)]">Категории.</h2>
           </div>
           <p class="max-w-xs text-sm leading-6 text-steel">Только то, что мы сами выбрали бы для рабочего компьютера.</p>
         </div>
 
-        <div v-if="visibleCategories.length" class="mt-8 grid auto-rows-[minmax(220px,auto)] gap-3 md:grid-cols-12">
+        <div v-if="categoriesPending" class="mt-8 grid auto-rows-[minmax(220px,auto)] gap-3 md:grid-cols-12" aria-busy="true">
+          <div
+            v-for="index in 4"
+            :key="index"
+            class="animate-pulse rounded-2xl bg-paper-deep"
+            :class="index === 0 ? 'md:col-span-7 md:row-span-2' : index === 1 ? 'md:col-span-5' : 'md:col-span-5 lg:col-span-4'"
+          />
+        </div>
+        <UiAlert v-else-if="categoriesState === 'error' && categoriesError" class="mt-8" title="Категории не загрузились" :message="categoriesError.message" :code="categoriesError.code" :request-id="categoriesError.requestId">
+          <button type="button" class="btn-secondary" @click="loadCategories">Повторить</button>
+        </UiAlert>
+        <div v-else-if="visibleCategories.length" class="mt-8 grid auto-rows-[minmax(220px,auto)] gap-3 md:grid-cols-12">
           <RouterLink
             v-for="(category, index) in visibleCategories"
             :key="category.slug"
@@ -210,7 +270,7 @@ onBeforeUnmount(() => controller?.abort())
             </div>
           </RouterLink>
         </div>
-        <UiAlert v-else-if="state === 'error' && error" class="mt-8" title="Данные каталога недоступны" :message="error.message" :code="error.code" :request-id="error.requestId" />
+        <UiEmpty v-else class="mt-8" title="Категорий пока нет" description="Категории появятся после наполнения каталога." />
       </div>
     </section>
 
@@ -218,12 +278,21 @@ onBeforeUnmount(() => controller?.abort())
       <div class="shell py-16 sm:py-24">
         <div class="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-6">
           <div>
-            <h2 class="display mt-4 text-[clamp(2.6rem,6vw,6.4rem)]">Комплектующие.</h2>
+            <h2 class="display mt-4 text-[clamp(1.3rem,6vw,6.4rem)]">Комплектующие.</h2>
           </div>
           <RouterLink to="/products" class="btn-ghost">Весь каталог →</RouterLink>
         </div>
 
-        <div v-if="featuredComponents.length" class="mt-8 grid gap-10 lg:grid-cols-12">
+        <div v-if="productsPending" class="mt-8 grid gap-10 lg:grid-cols-12" aria-busy="true">
+          <div class="aspect-[5/4] animate-pulse rounded-2xl bg-paper-deep lg:col-span-7" />
+          <div class="flex flex-col gap-4 lg:col-span-5">
+            <div v-for="index in 3" :key="index" class="h-20 animate-pulse rounded-2xl bg-paper-deep" />
+          </div>
+        </div>
+        <UiAlert v-else-if="productsState === 'error' && productsError" class="mt-8" title="Комплектующие не загрузились" :message="productsError.message" :code="productsError.code" :request-id="productsError.requestId">
+          <button type="button" class="btn-secondary" @click="loadProducts">Повторить</button>
+        </UiAlert>
+        <div v-else-if="featuredComponents.length" class="mt-8 grid gap-10 lg:grid-cols-12">
           <RouterLink :to="`/products/${featuredComponents[0]!.id}`" class="group lg:col-span-7">
             <div class="aspect-[5/4] overflow-hidden rounded-2xl bg-paper-deep">
               <picture class="contents">
@@ -255,7 +324,7 @@ onBeforeUnmount(() => controller?.abort())
             </RouterLink>
           </div>
         </div>
-        <div v-else class="mt-8"><UiAlert title="Комплектующие недоступны" message="Каталог временно не загрузился." /></div>
+        <UiEmpty v-else class="mt-8" title="Комплектующих пока нет" description="В каталоге пока нет компонентов." />
       </div>
     </section>
 
@@ -265,7 +334,7 @@ onBeforeUnmount(() => controller?.abort())
           <p class="font-display text-2xl uppercase tracking-[-0.04em]">О нас</p>
         </div>
         <div class="lg:col-span-8">
-          <h2 class="display text-[clamp(2.3rem,5.4vw,5.8rem)]">Каждая сборка<br />проходит путь.</h2>
+          <h2 class="display text-[clamp(1.9rem,5.4vw,5.8rem)]">Каждая сборка<br />проходит путь.</h2>
           <div class="mt-10 grid gap-6 border-t border-ink/20 pt-6 sm:grid-cols-3">
             <div><p class="font-mono text-[10px] text-copper">Подбор</p><p class="mt-3 text-sm leading-6 text-steel">Конфигурация исходит из задачи, а не из списка популярных деталей.</p></div>
             <div><p class="font-mono text-[10px] text-copper">Сборка</p><p class="mt-3 text-sm leading-6 text-steel">Аккуратная компоновка, кабельный менеджмент, проверка совместимости.</p></div>
@@ -277,7 +346,7 @@ onBeforeUnmount(() => controller?.abort())
 
     <section class="border-t border-line">
       <div class="shell flex flex-wrap items-end justify-between gap-6 py-14 sm:py-20">
-        <h2 class="display max-w-3xl text-[clamp(2.4rem,5.8vw,6rem)]">Соберите компьютер<br /><span class="text-copper">под свою задачу.</span></h2>
+        <h2 class="display max-w-3xl text-[clamp(1.9rem,5.8vw,6rem)]">Соберите компьютер<br /><span class="text-copper">под свою задачу.</span></h2>
         <RouterLink to="/products" class="btn-primary">Перейти в каталог ↗</RouterLink>
       </div>
     </section>

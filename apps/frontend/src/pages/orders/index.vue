@@ -15,6 +15,7 @@ import { describeError } from '@/lib/error-message'
 import type { UiError } from '@/lib/error-message'
 import { catalogReturnPath } from '@/lib/catalog-path'
 import { formatMoney, formatQuantity } from '@/lib/money'
+import { clampPageNumber } from '@/lib/pagination'
 import { fetchOrders } from '@/services/orders.service'
 import type { OrderDto } from '@/types/api'
 import type { RequestState } from '@/types/request'
@@ -33,17 +34,35 @@ const totalPages = computed(() => Math.max(1, Math.ceil(total.value / PAGE_SIZE)
 const isLoading = computed(() => state.value === 'loading')
 
 function readPage(value: unknown): number { const raw = typeof value === 'string' ? Number(value) : Number.NaN; return Number.isInteger(raw) && raw > 0 ? raw : 1 }
+function buildOrdersQuery(pageNumber: number): Record<string, string> {
+  const query: Record<string, string> = {}
+  for (const [key, value] of Object.entries(route.query)) {
+    if (key !== 'page' && typeof value === 'string' && value.length > 0) query[key] = value
+  }
+  if (pageNumber > 1) query.page = String(pageNumber)
+  return query
+}
 async function load(): Promise<void> {
-  controller?.abort(); controller = new AbortController(); state.value = 'loading'; error.value = null
+  controller?.abort()
+  const request = new AbortController()
+  controller = request
+  state.value = 'loading'; error.value = null
   try {
-    const result = await fetchOrders({ limit: PAGE_SIZE, offset: (page.value - 1) * PAGE_SIZE }, controller.signal)
+    const result = await fetchOrders({ limit: PAGE_SIZE, offset: (page.value - 1) * PAGE_SIZE }, request.signal)
+    if (request.signal.aborted) return
+    const lastPage = clampPageNumber(page.value, result.total, PAGE_SIZE)
+    if (lastPage !== page.value) {
+      page.value = lastPage
+      await router.replace({ path: '/orders', query: buildOrdersQuery(lastPage) })
+      return
+    }
     orders.value = result.items; total.value = result.total; state.value = 'success'
   } catch (caught) {
-    if (toApiClientError(caught).isCanceled) return
+    if (request.signal.aborted || toApiClientError(caught).isCanceled) return
     orders.value = []; total.value = 0; error.value = describeError(caught); state.value = 'error'
   }
 }
-async function changePage(next: number): Promise<void> { page.value = next; await router.replace({ path: '/orders', query: next > 1 ? { page: String(next) } : {} }) }
+async function changePage(next: number): Promise<void> { page.value = next; await router.replace({ path: '/orders', query: buildOrdersQuery(next) }) }
 watch(() => route.query.page, (value) => { page.value = readPage(value); void load() }, { immediate: true })
 onBeforeUnmount(() => controller?.abort())
 </script>
@@ -57,7 +76,7 @@ onBeforeUnmount(() => controller?.abort())
     <template v-else-if="orders.length">
       <ul class="mt-8 border-t border-line">
         <li v-for="order in orders" :key="order.id" class="grid gap-4 border-b border-line py-5 sm:grid-cols-12 sm:items-center">
-          <div class="sm:col-span-4"><RouterLink :to="`/orders/${order.id}`" class="select-text mt-1 block truncate font-mono text-xs hover:text-copper">{{ order.id }}</RouterLink></div>
+          <div class="sm:col-span-4"><RouterLink :to="`/orders/${order.id}`" class="select-text mt-1 inline-flex min-h-11 max-w-full items-center truncate font-mono text-xs hover:text-copper">{{ order.id }}</RouterLink></div>
           <div class="sm:col-span-3"><p class="font-mono text-[9px] uppercase tracking-[0.14em] text-steel">Оформлен</p><p class="mt-1 text-sm">{{ formatDateTime(order.createdAt) }}</p></div>
           <div class="sm:col-span-2"><OrderStatusBadge :status="order.status" /></div>
           <div class="sm:col-span-2 sm:text-right"><p class="font-mono text-[9px] uppercase tracking-[0.14em] text-steel">{{ order.itemCount }} поз.</p><p class="mt-1 font-mono text-sm">{{ formatMoney(order.totalAmount) }}</p></div>

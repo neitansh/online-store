@@ -12,5 +12,5 @@ function navigate(event: MouseEvent): void {
 </script>
 
 <template>
-  <a :href="to" @click="navigate"><slot /></a>
+  <a :href="to" class="inline-flex min-h-11 items-center lg:inline lg:min-h-0" @click="navigate"><slot /></a>
 </template>

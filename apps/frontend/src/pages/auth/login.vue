@@ -30,15 +30,15 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <div class="shell grid min-h-[820px] gap-10 py-12 lg:min-h-[860px] lg:grid-cols-12 lg:items-stretch lg:py-20">
-    <section class="lg:col-span-6 lg:pr-12">
+  <div class="shell grid gap-10 py-12 lg:min-h-[860px] lg:grid-cols-12 lg:items-stretch lg:py-20">
+    <section class="min-w-0 lg:col-span-6 lg:pr-12">
       <h1 class="display mt-4 text-[clamp(2.2rem,8.8vw,4.8rem)]">Вход.</h1>
       <p class="mt-5 max-w-md text-sm leading-6 text-steel">Войдите, чтобы продолжить выбор, увидеть сохранённую корзину и историю заказов.</p>
 
       <UiAlert v-if="auth.error" class="mt-8" title="Не удалось войти" :message="auth.error.message" :code="auth.error.code" :request-id="auth.error.requestId" />
 
       <form class="mt-9 flex flex-col gap-7" novalidate @submit.prevent="submit">
-        <label class="flex flex-col gap-2"><span class="eyebrow">Email</span><input v-model="form.email" type="email" autocomplete="email" required class="border-b border-ink/30 bg-transparent py-2 text-lg focus:border-copper focus:outline-none" :aria-invalid="touched && !!emailError" /><FieldMessage :message="touched ? emailError : null" /></label>
+        <label class="flex flex-col gap-2"><span class="eyebrow">Email</span><input v-model="form.email" type="email" autocomplete="email" required class="min-h-11 border-b border-ink/30 bg-transparent py-2 text-lg focus:border-copper focus:outline-none" :aria-invalid="touched && !!emailError" /><FieldMessage :message="touched ? emailError : null" /></label>
         <label class="flex flex-col gap-2"><span class="eyebrow">Пароль</span><PasswordInput v-model="form.password" autocomplete="current-password" :invalid="touched && !!passwordError" /><FieldMessage :message="touched ? passwordError : null" /></label>
         <div class="flex flex-col items-start gap-4">
           <button type="submit" class="btn-primary" :disabled="submitting || auth.loading">{{ submitting ? 'Входим…' : 'Войти ↗' }}</button>

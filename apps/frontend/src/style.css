@@ -8,12 +8,12 @@
   --color-paper-deep: #e6e1d7;
   --color-ink: #111310;
   --color-graphite: #20231f;
-  --color-steel: #74776f;
+  --color-steel: #666a62;
   --color-line: #d2ccc1;
-  --color-copper: #b45c38;
+  --color-copper: #a55231;
   --color-copper-light: #e8c3ae;
   --color-success: #39664c;
-  --color-warning: #9a6a2d;
+  --color-warning: #81551f;
   --color-error: #9c3f38;
 }
 
@@ -30,6 +30,7 @@
     @apply bg-paper font-sans text-ink antialiased;
     margin: 0;
   }
+
   input,
   textarea,
   select,
@@ -71,6 +72,7 @@
   }
   .display {
     @apply font-display font-semibold uppercase leading-[0.88] tracking-[-0.045em];
+    overflow-wrap: break-word;
   }
   .hero-visual {
     border: 3px solid var(--color-paper);
@@ -113,10 +115,10 @@
     @apply inline-flex min-h-11 items-center justify-center gap-3 rounded-lg border border-ink/25 px-5 py-3 text-[12px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-45;
   }
   .btn-ghost {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 border-b border-ink/30 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-copper hover:text-copper;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border-b border-ink/30 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-copper hover:text-copper;
   }
   .field {
-    @apply w-full rounded-lg border border-line bg-transparent px-4 py-3 text-sm text-ink placeholder:text-steel/60 focus:border-ink focus:outline-none;
+    @apply w-full rounded-lg border border-line bg-transparent px-4 py-3 text-sm text-ink placeholder:text-steel focus:border-ink focus:outline-none;
   }
   .glass {
     border-radius: 1rem;
@@ -137,6 +139,11 @@
       0 18px 50px rgba(0, 0, 0, 0.25);
     -webkit-backdrop-filter: blur(18px) saturate(1.2);
     backdrop-filter: blur(18px) saturate(1.2);
+  }
+  .header-glass {
+    background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
+    backdrop-filter: blur(12px) saturate(1.1);
   }
   .spec-line {
     @apply flex items-baseline justify-between gap-4 border-b border-line/80 py-3 text-sm;
@@ -223,6 +230,34 @@
     background: var(--color-copper);
     animation: cart-line-progress 900ms ease-in-out infinite;
   }
+  .mobile-nav-link {
+    @apply flex min-h-14 items-center justify-between gap-4 rounded-lg py-3 font-display uppercase leading-none tracking-[-0.04em] transition-colors;
+    font-size: clamp(1.25rem, 6vw, 1.5rem);
+  }
+  .mobile-nav-link:hover {
+    color: var(--color-copper);
+  }
+  .mobile-nav-action {
+    @apply flex min-h-12 w-full items-center justify-between gap-4 rounded-lg text-[12px] font-medium uppercase tracking-[0.14em] transition-colors;
+  }
+  .mobile-nav-arrow {
+    @apply shrink-0 text-steel/60 transition duration-200 ease-out;
+  }
+  .group:hover .mobile-nav-arrow,
+  .group:focus-visible .mobile-nav-arrow {
+    color: var(--color-copper);
+    transform: translate(2px, -2px);
+  }
+  .mobile-menu-enter-active {
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mobile-menu-leave-active {
+    transition: transform 200ms ease;
+  }
+  .mobile-menu-enter-from,
+  .mobile-menu-leave-to {
+    transform: translateY(-100%);
+  }
 }
 
 @keyframes alert-in {
@@ -291,9 +326,18 @@
 }
 
 @keyframes loader-sweep {
-  0% { transform: scaleX(0); opacity: 0.4; }
-  50% { transform: scaleX(0.7); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleX(0.7);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
 }
 
 @keyframes reveal-up {
@@ -331,6 +375,14 @@
   }
 }
 
+@media (max-width: 639px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 @supports not (backdrop-filter: blur(1px)) {
   .glass,
   .glass-dark {
@@ -340,5 +392,8 @@
   .glass-dark {
     border-radius: 1rem;
     background: var(--color-ink);
+  }
+  .header-glass {
+    background: var(--color-paper);
   }
 }

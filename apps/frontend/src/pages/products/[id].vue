@@ -12,7 +12,7 @@ import { catalogReturnPath } from '@/lib/catalog-path'
 import { describeError } from '@/lib/error-message'
 import type { UiError } from '@/lib/error-message'
 import { formatMoney } from '@/lib/money'
-import { loginRedirect } from '@/router/guards'
+import { loginRedirect, safeRedirect } from '@/router/guards'
 import { fetchProduct, fetchProducts } from '@/services/products.service'
 import { useAuthStore } from '@/stores/auth'
 import { useCartStore } from '@/stores/cart'
@@ -89,7 +89,7 @@ function increase(): void { quantity.value = Math.min(maxQuantity.value, quantit
 async function addToCart(): Promise<void> {
   if (!product.value || !canAdd.value) return
   if (!auth.isAuthenticated) {
-    await router.push(loginRedirect(route.fullPath))
+    await router.push(loginRedirect(safeRedirect(route.fullPath) ?? '/'))
     return
   }
   adding.value = true
@@ -113,7 +113,10 @@ onBeforeUnmount(() => { controller?.abort(); relatedController?.abort() })
 
     <div v-else-if="state === 'error' && error" class="shell py-20">
       <UiAlert title="Объект не загрузился" :message="error.message" :code="error.code" :request-id="error.requestId">
-        <RouterLink :to="catalogPath" class="btn-secondary">Вернуться в каталог</RouterLink>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="btn-secondary" @click="load">Повторить</button>
+          <RouterLink :to="catalogPath" class="btn-secondary">Вернуться в каталог</RouterLink>
+        </div>
       </UiAlert>
     </div>
 
@@ -128,7 +131,7 @@ onBeforeUnmount(() => { controller?.abort(); relatedController?.abort() })
       </div>
 
       <article class="shell grid gap-8 pb-16 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-7">
+        <div class="min-w-0 lg:col-span-7">
           <div class="relative aspect-[5/4] overflow-hidden rounded-2xl bg-ink">
             <ProductImage :src="image" :alt="product.name" eager priority sizes="(max-width: 1023px) 100vw, 58vw" />
             <div class="absolute left-4 top-4 flex items-center gap-2 bg-paper/85 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] backdrop-blur">
@@ -138,36 +141,36 @@ onBeforeUnmount(() => { controller?.abort(); relatedController?.abort() })
 
           <div class="mt-8 border-t border-line pt-6">
             <p class="eyebrow">Описание</p>
-            <p class="mt-4 max-w-3xl whitespace-pre-line text-[15px] leading-7 text-steel">{{ product.description ?? 'Описание готовится.' }}</p>
+            <p class="mt-4 max-w-3xl whitespace-pre-line break-words text-[15px] leading-7 text-steel">{{ product.description ?? 'Описание готовится.' }}</p>
           </div>
 
           <section class="mt-12">
-            <div class="flex items-end justify-between border-b border-line pb-3">
-              <h2 class="font-display text-2xl uppercase tracking-[-0.04em]">{{ isBuild ? 'Конфигурация' : 'Характеристики' }}</h2>
-              <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-steel">{{ specs.length }} характеристик</span>
+            <div class="flex flex-col gap-1 border-b border-line pb-3 sm:flex-row sm:items-end sm:justify-between">
+              <h2 class="font-display text-xl uppercase tracking-[-0.04em] sm:text-2xl">{{ isBuild ? 'Конфигурация' : 'Характеристики' }}</h2>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">{{ specs.length }} характеристик</span>
             </div>
             <dl class="grid sm:grid-cols-2 sm:gap-x-10">
-              <div v-for="[key, value] in specs" :key="key" class="spec-line sm:col-span-1">
-                <dt class="font-mono text-[9px] uppercase tracking-[0.12em] text-steel">{{ specLabel(key) }}</dt>
-                <dd class="text-right text-sm">{{ value }}</dd>
+              <div v-for="[key, value] in specs" :key="key" class="spec-line min-w-0 sm:col-span-1">
+                <dt class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">{{ specLabel(key) }}</dt>
+                <dd class="min-w-0 break-words text-right text-sm">{{ value }}</dd>
               </div>
             </dl>
           </section>
         </div>
 
-        <div class="lg:col-span-5">
+        <div class="min-w-0 lg:col-span-5">
           <div class="lg:sticky lg:top-24">
             <p class="eyebrow">{{ product.brand }}</p>
-            <h1 class="display mt-3 text-[clamp(2.8rem,5.4vw,5.5rem)]">{{ product.name }}</h1>
+            <h1 class="display mt-3 text-[clamp(2rem,5.4vw,5.5rem)]">{{ product.name }}</h1>
             <p v-if="product.tagline" class="mt-4 text-base leading-6 text-steel">{{ product.tagline }}</p>
 
-            <div class="mt-7 flex items-end justify-between border-y border-line py-4">
+            <div class="mt-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-y border-line py-4">
               <span class="font-mono text-2xl tracking-[-0.05em]">{{ formatMoney(product.price) }}</span>
-              <span class="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em]" :class="inStock ? 'text-success' : 'text-steel'"><span class="h-1.5 w-1.5 rounded-full" :class="inStock ? 'bg-success' : 'bg-steel/50'" />{{ inStock ? `${product.stock} в наличии` : 'под заказ' }}</span>
+              <span class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]" :class="inStock ? 'text-success' : 'text-steel'"><span class="h-1.5 w-1.5 rounded-full" :class="inStock ? 'bg-success' : 'bg-steel/50'" />{{ inStock ? `${product.stock} в наличии` : 'под заказ' }}</span>
             </div>
 
             <ul class="mt-5 flex flex-col gap-2 border-b border-line pb-5">
-              <li v-for="[key, value] in heroSpecs" :key="key" class="flex justify-between gap-4 text-xs"><span class="font-mono uppercase tracking-[0.08em] text-steel">{{ specLabel(key) }}</span><span class="text-right">{{ value }}</span></li>
+              <li v-for="[key, value] in heroSpecs" :key="key" class="flex justify-between gap-4 text-xs"><span class="shrink-0 font-mono uppercase tracking-[0.08em] text-steel">{{ specLabel(key) }}</span><span class="min-w-0 break-words text-right">{{ value }}</span></li>
             </ul>
 
             <UiAlert v-if="cartError" class="mt-5" title="Не удалось добавить" :message="cartError.message" :code="cartError.code" :request-id="cartError.requestId" />

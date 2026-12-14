@@ -57,7 +57,7 @@ onBeforeUnmount(() => controller?.abort())
       <header class="grid gap-6 border-b border-ink/15 pb-8 lg:grid-cols-12">
         <div class="lg:col-span-8">
           <h1 class="display mt-3 text-[clamp(3rem,7vw,7rem)]">Заказ.</h1>
-          <p class="select-text mt-4 font-mono text-xs text-steel">№ {{ order.id }}</p>
+          <p class="select-text mt-4 break-all font-mono text-xs text-steel">№ {{ order.id }}</p>
           <p class="mt-1 text-sm text-steel">Оформлен {{ formatDateTime(order.createdAt) }}</p>
         </div>
         <div class="flex flex-col items-start justify-end gap-3 lg:col-span-4 lg:items-end">
@@ -73,7 +73,7 @@ onBeforeUnmount(() => controller?.abort())
           <div class="flex items-center justify-between border-b border-line py-3"><p class="font-mono text-[10px] uppercase tracking-[0.16em] text-copper">Состав</p><p class="font-mono text-[9px] uppercase tracking-[0.14em] text-steel">PC STORE</p></div>
           <ul>
             <li v-for="item in order.items" :key="item.id" class="grid gap-3 border-b border-line py-5 sm:grid-cols-[1fr_auto]">
-              <div><p class="font-display text-lg uppercase tracking-[-0.03em]">{{ item.productNameSnapshot }}</p><p class="mt-1 text-xs text-steel">{{ formatMoney(item.price) }} × {{ item.quantity }}</p><RouterLink :to="`/products/${item.productId}`" class="mt-2 inline-block text-[10px] uppercase tracking-[0.12em] text-steel underline underline-offset-4 hover:text-copper">Открыть объект</RouterLink></div>
+              <div><p class="font-display text-lg uppercase tracking-[-0.03em]">{{ item.productNameSnapshot }}</p><p class="mt-1 text-xs text-steel">{{ formatMoney(item.price) }} × {{ item.quantity }}</p><RouterLink :to="`/products/${item.productId}`" class="mt-1 inline-flex min-h-11 items-center text-[10px] uppercase tracking-[0.12em] text-steel underline underline-offset-4 hover:text-copper">Открыть объект</RouterLink></div>
               <p class="font-mono text-sm sm:text-right">{{ formatMoney(item.lineTotal) }}</p>
             </li>
           </ul>

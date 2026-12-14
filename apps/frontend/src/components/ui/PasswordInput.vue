@@ -24,13 +24,13 @@ const visible = ref(false)
       :autocomplete="autocomplete"
       :minlength="minlength"
       required
-      class="w-full border-b border-ink/30 bg-transparent py-2 pr-10 text-lg text-ink focus:border-copper focus:outline-none"
+      class="min-h-11 w-full border-b border-ink/30 bg-transparent py-2 pr-11 text-lg text-ink focus:border-copper focus:outline-none"
       :aria-invalid="invalid"
       @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
     />
     <button
       type="button"
-      class="absolute inset-y-0 right-0 grid w-10 place-items-center text-steel transition-colors hover:text-ink"
+      class="absolute inset-y-0 right-0 grid w-11 place-items-center text-steel transition-colors hover:text-ink"
       :aria-label="visible ? 'Скрыть пароль' : 'Показать пароль'"
       :aria-pressed="visible"
       :title="visible ? 'Скрыть пароль' : 'Показать пароль'"

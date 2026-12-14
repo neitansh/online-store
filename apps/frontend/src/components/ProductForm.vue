@@ -62,9 +62,9 @@ function submit(): void {
       <label class="flex flex-col gap-2"><span class="eyebrow">Цена, ₽</span><input v-model="form.price" type="text" inputmode="decimal" class="field" placeholder="1999.00" /><FieldMessage :message="touched ? priceError : null" /></label>
       <label class="flex flex-col gap-2"><span class="eyebrow">Остаток на складе</span><input v-model.number="form.stock" type="number" min="0" step="1" class="field" /><FieldMessage :message="touched ? stockError : null" /></label>
     </div>
-    <div class="flex flex-wrap gap-6 text-sm">
-      <label class="flex items-center gap-2"><input v-model="form.isActive" type="checkbox" class="h-4 w-4 accent-[#b45c38]" /> Активен в каталоге</label>
-      <label class="flex items-center gap-2"><input v-model="form.isFeatured" type="checkbox" class="h-4 w-4 accent-[#b45c38]" /> Рекомендуемый товар</label>
+    <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      <label class="flex min-h-11 items-center gap-2"><input v-model="form.isActive" type="checkbox" class="h-5 w-5 accent-[#b45c38]" /> Активен в каталоге</label>
+      <label class="flex min-h-11 items-center gap-2"><input v-model="form.isFeatured" type="checkbox" class="h-5 w-5 accent-[#b45c38]" /> Рекомендуемый товар</label>
     </div>
     <div class="flex flex-wrap gap-3 border-t border-line pt-5">
       <button type="submit" class="btn-primary" :disabled="submitting || (touched && !isValid)">{{ submitting ? 'Сохраняем…' : submitLabel }}</button>

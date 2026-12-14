@@ -47,9 +47,9 @@ onMounted(() => {
   <div class="shell py-10 sm:py-16">
     <header class="flex flex-wrap items-end justify-between gap-6 border-b border-ink/15 pb-6">
       <div>
-        <h1 class="display mt-3 text-[clamp(3rem,7vw,7rem)]">Корзина.</h1>
+        <h1 class="display mt-3 text-[clamp(2.25rem,7vw,7rem)]">Корзина.</h1>
       </div>
-      <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-steel">Товаров: <AnimatedNumber :value="count" :format="formatQuantity" /> · <AnimatedNumber :value="totalAmount" :format="formatMoney" /></p>
+      <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-steel sm:text-[10px]">Товаров: <AnimatedNumber :value="count" :format="formatQuantity" /> · <AnimatedNumber :value="totalAmount" :format="formatMoney" /></p>
     </header>
 
     <div v-if="state === 'loading'" class="mt-8 space-y-4" aria-busy="true">
@@ -72,9 +72,9 @@ onMounted(() => {
         <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
           <RouterLink :to="catalogPath" class="btn-ghost">← Продолжить выбор</RouterLink>
           <template v-if="!confirmClear">
-            <button type="button" class="text-[10px] uppercase tracking-[0.12em] text-steel underline underline-offset-4 hover:text-error" :disabled="isBusy" @click="confirmClear = true">Очистить корзину</button>
+            <button type="button" class="inline-flex min-h-11 items-center text-[10px] uppercase tracking-[0.12em] text-steel underline underline-offset-4 hover:text-error" :disabled="isBusy" @click="confirmClear = true">Очистить корзину</button>
           </template>
-          <div v-else class="flex items-center gap-3 text-xs"><span class="text-steel">Удалить все позиции?</span><button type="button" class="text-error underline" :disabled="isBusy" @click="clearCart">Да</button><button type="button" class="text-steel underline" @click="confirmClear = false">Нет</button></div>
+          <div v-else class="flex flex-wrap items-center gap-3 text-xs"><span class="text-steel">Удалить все позиции?</span><button type="button" class="inline-flex min-h-11 items-center text-error underline" :disabled="isBusy" @click="clearCart">Да</button><button type="button" class="inline-flex min-h-11 items-center text-steel underline" @click="confirmClear = false">Нет</button></div>
         </div>
       </section>
 

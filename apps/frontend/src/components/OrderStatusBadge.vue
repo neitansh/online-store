@@ -12,5 +12,5 @@ const styles: Record<OrderStatus, string> = {
 </script>
 
 <template>
-  <span class="inline-flex border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em]" :class="styles[status]">{{ ORDER_STATUS_LABELS[status] }}</span>
+  <span class="inline-flex border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em]" :class="styles[status]">{{ ORDER_STATUS_LABELS[status] }}</span>
 </template>

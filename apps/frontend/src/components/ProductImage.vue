@@ -40,7 +40,7 @@ const webpSrcset = computed(() => {
       @error="failed = true"
     />
     <div v-else class="flex h-full w-full flex-col items-center justify-center gap-2 p-5 text-center">
-      <span class="font-mono text-[9px] tracking-[0.2em] text-steel">PC STORE</span>
+      <span class="font-mono text-[10px] tracking-[0.2em] text-steel">PC STORE</span>
       <span class="max-w-36 text-xs leading-5 text-steel">{{ props.alt }}</span>
     </div>
   </div>

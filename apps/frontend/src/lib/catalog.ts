@@ -1,4 +1,4 @@
-import type { ProductCategory } from '@/types/api'
+import type { ProductCategory, ProductDto } from '@/types/api'
 
 export const CATEGORY_IMAGES: Record<ProductCategory, string> = {
   PREBUILT: '/products/build-vector.webp',
@@ -70,4 +70,22 @@ export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   MOTHERBOARD: 'Материнские платы', MEMORY: 'Память', STORAGE: 'Накопители',
   CASE: 'Корпуса', COOLING: 'Охлаждение', PSU: 'Питание',
   PERIPHERAL: 'Периферия', OTHER: 'Другое',
+}
+
+function normalizeSummary(value: string | null | undefined): string {
+  return value?.replace(/\s+/g, ' ').trim() ?? ''
+}
+
+/** Описание карточки: содержательный description, без дублирования tagline. */
+export function productSummary(
+  product: Pick<ProductDto, 'description' | 'tagline'>,
+): string | null {
+  const description = normalizeSummary(product.description)
+  const tagline = normalizeSummary(product.tagline)
+
+  if (description.length > 0 && description !== tagline) {
+    return description
+  }
+
+  return tagline.length > 0 ? tagline : null
 }

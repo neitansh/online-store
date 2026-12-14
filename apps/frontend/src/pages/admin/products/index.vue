@@ -10,23 +10,34 @@ import ProductImage from '@/components/ProductImage.vue'
 import UiAlert from '@/components/UiAlert.vue'
 import UiEmpty from '@/components/UiEmpty.vue'
 import UiPagination from '@/components/UiPagination.vue'
+import UiSelect from '@/components/ui/UiSelect.vue'
 import { describeError } from '@/lib/error-message'
 import type { UiError } from '@/lib/error-message'
 import { formatMoney } from '@/lib/money'
-import { deleteProduct } from '@/services/admin.service'
 import { useAdminProductsStore } from '@/stores/admin-products'
-import type { ProductDto } from '@/types/api'
+import type { AdminProductStatus, ProductDto } from '@/types/api'
 
 const store = useAdminProductsStore()
-const { items, state, error, total, page, totalPages } = storeToRefs(store)
+const { items, state, error, total, page, totalPages, status } = storeToRefs(store)
 const isLoading = computed(() => state.value === 'loading')
 const isInitialLoading = computed(() => isLoading.value && items.value.length === 0)
 
+const statusOptions = [
+  { value: 'all', label: 'Все товары' },
+  { value: 'active', label: 'Активные' },
+  { value: 'inactive', label: 'Скрытые' },
+]
+
 const confirmDeleteId = ref<string | null>(null)
 const deletingId = ref<string | null>(null)
+const restoringId = ref<string | null>(null)
 const actionError = ref<UiError | null>(null)
 
 let controller: AbortController | null = null
+
+function isStatusFilter(value: string): value is AdminProductStatus {
+  return value === 'all' || value === 'active' || value === 'inactive'
+}
 
 async function load(): Promise<void> {
   controller?.abort()
@@ -40,8 +51,19 @@ async function changePage(next: number): Promise<void> {
   await load()
 }
 
+async function changeStatus(value: string): Promise<void> {
+  if (!isStatusFilter(value)) {
+    return
+  }
+
+  confirmDeleteId.value = null
+  actionError.value = null
+  store.setStatus(value)
+  await load()
+}
+
 async function confirmDelete(product: ProductDto): Promise<void> {
-  if (deletingId.value !== null) {
+  if (deletingId.value !== null || restoringId.value !== null) {
     return
   }
 
@@ -49,13 +71,32 @@ async function confirmDelete(product: ProductDto): Promise<void> {
   actionError.value = null
 
   try {
-    await deleteProduct(product.id)
-    store.removeById(product.id)
+    await store.remove(product.id)
     confirmDeleteId.value = null
+    await load()
   } catch (caught) {
     actionError.value = describeError(caught)
   } finally {
     deletingId.value = null
+  }
+}
+
+async function confirmRestore(product: ProductDto): Promise<void> {
+  if (restoringId.value !== null || deletingId.value !== null) {
+    return
+  }
+
+  restoringId.value = product.id
+  actionError.value = null
+  confirmDeleteId.value = null
+
+  try {
+    await store.restore(product.id)
+    await load()
+  } catch (caught) {
+    actionError.value = describeError(caught)
+  } finally {
+    restoringId.value = null
   }
 }
 
@@ -67,17 +108,29 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="shell flex flex-col gap-10 py-10 sm:py-14">
-    <header class="flex flex-wrap items-center justify-between gap-3">
+    <header class="flex flex-wrap items-end justify-between gap-3">
       <div class="flex flex-col gap-2">
-        <h1 class="display text-[clamp(2.2rem,4.6vw,4rem)]">Товары</h1>
+        <h1 class="display text-[clamp(1.35rem,6vw,4rem)]">Товары</h1>
         <p class="text-sm text-steel">Всего позиций: {{ total }}</p>
       </div>
-      <RouterLink
-        to="/admin/products/create"
-        class="rounded-none bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-copper"
-      >
-        Новый товар
-      </RouterLink>
+      <div class="flex flex-wrap items-end gap-4">
+        <div class="flex flex-col gap-1 text-sm">
+          <span class="font-medium text-ink">Статус</span>
+          <UiSelect
+            :model-value="status"
+            :options="statusOptions"
+            variant="compact"
+            label="Статус товара"
+            @update:model-value="changeStatus"
+          />
+        </div>
+        <RouterLink
+          to="/admin/products/create"
+          class="inline-flex min-h-11 items-center rounded-none bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-copper"
+        >
+          Новый товар
+        </RouterLink>
+      </div>
     </header>
 
     <AdminNav />
@@ -91,7 +144,7 @@ onBeforeUnmount(() => {
     />
 
     <div v-if="isInitialLoading" class="space-y-3" aria-busy="true">
-      <div v-for="index in 4" :key="index" class="h-16 animate-pulse rounded-none bg-slate-200"></div>
+      <div v-for="index in 4" :key="index" class="h-16 animate-pulse rounded-none bg-paper-deep"></div>
     </div>
 
     <UiAlert
@@ -103,7 +156,7 @@ onBeforeUnmount(() => {
     >
       <button
         type="button"
-        class="rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
+        class="min-h-11 rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
         @click="load"
       >
         Повторить
@@ -113,11 +166,12 @@ onBeforeUnmount(() => {
     <UiEmpty
       v-else-if="state === 'success' && items.length === 0"
       title="Товаров нет"
-      description="Создайте первую позицию каталога."
+      :description="status === 'all' ? 'Создайте первую позицию каталога.' : 'Под выбранный фильтр товары не найдены.'"
     >
       <RouterLink
+        v-if="status === 'all'"
         to="/admin/products/create"
-        class="rounded-none bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-copper"
+        class="inline-flex min-h-11 items-center rounded-none bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-copper"
       >
         Создать товар
       </RouterLink>
@@ -150,26 +204,36 @@ onBeforeUnmount(() => {
             {{ product.isActive ? 'Активен' : 'Скрыт' }}
           </span>
 
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <RouterLink
               :to="`/admin/products/${product.id}`"
-              class="rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:border-copper hover:text-copper"
+              class="inline-flex min-h-11 items-center rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:border-copper hover:text-copper lg:min-h-0"
             >
               Изменить
             </RouterLink>
 
+            <button
+              v-if="!product.isActive"
+              type="button"
+              class="min-h-11 rounded-none border border-success/30 px-3 py-1.5 text-xs font-medium text-success transition hover:bg-success/10 disabled:opacity-45 lg:min-h-0"
+              :disabled="restoringId === product.id || deletingId !== null"
+              @click="confirmRestore(product)"
+            >
+              {{ restoringId === product.id ? 'Восстанавливаем…' : 'Восстановить' }}
+            </button>
+
             <template v-if="confirmDeleteId === product.id">
               <button
                 type="button"
-                class="rounded-none bg-error px-3 py-1.5 text-xs font-medium text-white transition hover:bg-error/85"
-                :disabled="deletingId === product.id"
+                class="min-h-11 rounded-none bg-error px-3 py-1.5 text-xs font-medium text-white transition hover:bg-error/85 lg:min-h-0"
+                :disabled="deletingId === product.id || restoringId !== null"
                 @click="confirmDelete(product)"
               >
                 {{ deletingId === product.id ? 'Удаляем…' : 'Точно удалить' }}
               </button>
               <button
                 type="button"
-                class="rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-paper-deep"
+                class="min-h-11 rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-paper-deep lg:min-h-0"
                 @click="confirmDeleteId = null"
               >
                 Отмена
@@ -178,7 +242,7 @@ onBeforeUnmount(() => {
             <button
               v-else
               type="button"
-              class="rounded-none border border-error/30 px-3 py-1.5 text-xs font-medium text-error transition hover:bg-error/10"
+              class="min-h-11 rounded-none border border-error/30 px-3 py-1.5 text-xs font-medium text-error transition hover:bg-error/10 lg:min-h-0"
               @click="confirmDeleteId = product.id"
             >
               Удалить

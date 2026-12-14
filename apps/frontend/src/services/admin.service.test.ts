@@ -9,6 +9,8 @@ import {
   createProduct,
   deleteProduct,
   fetchAdminOrders,
+  fetchAdminProduct,
+  fetchAdminProducts,
   fetchAdminStats,
   fetchAdminUsers,
   updateOrderStatus,
@@ -23,6 +25,46 @@ beforeEach(() => {
 })
 
 describe('admin service', () => {
+  it('fetchAdminProducts передаёт пагинацию, статус и непустой поиск', async () => {
+    request.mockResolvedValue({ items: [], total: 0 })
+
+    await fetchAdminProducts({ limit: 20, offset: 40, status: 'inactive', q: 'rtx' })
+
+    expect(request).toHaveBeenCalledWith({
+      url: '/admin/products',
+      method: 'GET',
+      params: { limit: 20, offset: 40, status: 'inactive', q: 'rtx' },
+      signal: undefined,
+    })
+  })
+
+  it('fetchAdminProducts не передаёт пустой q и отсутствующий статус', async () => {
+    request.mockResolvedValue({ items: [], total: 0 })
+
+    await fetchAdminProducts({ limit: 20, offset: 0, q: '' })
+
+    expect(request).toHaveBeenCalledWith({
+      url: '/admin/products',
+      method: 'GET',
+      params: { limit: 20, offset: 0 },
+      signal: undefined,
+    })
+  })
+
+  it('fetchAdminProduct кодирует id и возвращает товар', async () => {
+    const product = { id: 'p 1', name: 'Скрытый товар', isActive: false }
+    request.mockResolvedValue({ product })
+
+    const result = await fetchAdminProduct('p 1')
+
+    expect(result).toEqual(product)
+    expect(request).toHaveBeenCalledWith({
+      url: '/admin/products/p%201',
+      method: 'GET',
+      signal: undefined,
+    })
+  })
+
   it('createProduct отправляет POST /admin/products и возвращает product', async () => {
     const product = { id: 'p1', name: 'Кружка' }
     request.mockResolvedValue({ product })

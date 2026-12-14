@@ -175,7 +175,7 @@ void load()
   <div class="shell flex flex-col gap-10 py-10 sm:py-14">
     <header class="flex flex-wrap items-end justify-between gap-3">
       <div class="flex flex-col gap-2">
-        <h1 class="display text-[clamp(2.2rem,4.6vw,4rem)]">Заказы</h1>
+        <h1 class="display text-[clamp(1.35rem,6vw,4rem)]">Заказы</h1>
         <p class="text-sm text-steel">Всего: {{ total }}</p>
       </div>
 
@@ -196,7 +196,7 @@ void load()
     />
 
     <div v-if="isInitialLoading" class="space-y-3" aria-busy="true">
-      <div v-for="index in 4" :key="index" class="h-16 animate-pulse rounded-none bg-slate-200"></div>
+      <div v-for="index in 4" :key="index" class="h-16 animate-pulse rounded-none bg-paper-deep"></div>
     </div>
 
     <UiAlert
@@ -208,7 +208,7 @@ void load()
     >
       <button
         type="button"
-        class="rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
+        class="min-h-11 rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
         @click="load"
       >
         Повторить
@@ -225,26 +225,27 @@ void load()
 
         <template v-else>
       <ul class="divide-y divide-line rounded-none border border-line bg-paper" :aria-busy="isLoading">
-        <li v-for="order in orders" :key="order.id" class="order-row flex flex-wrap items-center gap-3 p-3" :class="{ 'order-row--leaving': leavingId === order.id, 'order-row--entering': enteringId === order.id }">
-          <div class="flex min-w-0 flex-1 flex-col">
-            <span class="font-mono text-xs text-steel">№ {{ order.id }}</span>
+        <li v-for="order in orders" :key="order.id" class="order-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 p-3 sm:flex sm:flex-wrap" :class="{ 'order-row--leaving': leavingId === order.id, 'order-row--entering': enteringId === order.id }">
+          <div class="col-span-2 flex min-w-0 flex-col sm:flex-1">
+            <span class="truncate font-mono text-xs text-steel" :title="order.id">№ {{ order.id }}</span>
             <span class="text-sm text-ink">
               {{ formatDateTime(order.createdAt) }} · позиций: {{ order.itemCount }}
             </span>
           </div>
 
-          <span class="inline-flex min-w-[104px]" aria-live="polite">
+          <span class="inline-flex justify-self-start sm:min-w-[104px]" aria-live="polite">
             <Transition name="order-status" mode="out-in">
               <OrderStatusBadge :key="order.status" :status="order.status" />
             </Transition>
           </span>
 
-          <span class="w-28 text-right text-sm font-semibold text-ink">
+          <span class="whitespace-nowrap text-right text-sm font-semibold text-ink sm:w-28">
             {{ formatMoney(order.totalAmount) }}
           </span>
 
-          <div v-if="allowedStatuses(order).length > 0" class="flex flex-wrap items-center gap-2">
+          <div v-if="allowedStatuses(order).length > 0" class="col-span-2 flex flex-wrap items-center gap-2 sm:col-span-1">
             <UiSelect
+              class="min-w-0 flex-1 sm:flex-none"
               :model-value="draftStatus(order)"
               :options="statusOptions(allowedStatuses(order))"
               variant="compact"
@@ -256,7 +257,7 @@ void load()
             <template v-if="confirmId === order.id">
               <button
                 type="button"
-                class="rounded-none bg-error px-3 py-1.5 text-xs font-medium text-white transition hover:bg-error/85"
+                class="min-h-11 rounded-none bg-error px-3 py-1.5 text-xs font-medium text-white transition hover:bg-error/85 lg:min-h-0"
                 :disabled="pendingId === order.id"
                 @click="applyStatus(order, 'CANCELLED')"
               >
@@ -264,7 +265,7 @@ void load()
               </button>
               <button
                 type="button"
-                class="rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-paper-deep"
+                class="min-h-11 rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-paper-deep lg:min-h-0"
                 @click="confirmId = null"
               >
                 Нет
@@ -273,14 +274,14 @@ void load()
             <button
               v-else
               type="button"
-              class="rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:border-copper hover:text-copper"
+              class="min-h-11 rounded-none border border-line px-3 py-1.5 text-xs font-medium text-ink transition hover:border-copper hover:text-copper lg:min-h-0"
               :disabled="pendingId === order.id"
               @click="requestApply(order)"
             >
               {{ pendingId === order.id ? 'Сохраняем…' : 'Применить' }}
             </button>
           </div>
-          <span v-else class="text-xs text-steel">Переходы недоступны</span>
+          <span v-else class="col-span-2 text-xs text-steel sm:col-span-1">Переходы недоступны</span>
         </li>
       </ul>
 
@@ -295,8 +296,8 @@ void load()
     </Transition>
 
     <p class="text-xs text-steel">
-      Список заказов доступен только для чтения;
-      <RouterLink to="/admin" class="underline">вернуться в обзор</RouterLink>.
+      Статусы заказов меняются по доступным переходам;
+      <RouterLink to="/admin" class="inline-flex min-h-11 items-center underline">вернуться в обзор</RouterLink>.
     </p>
   </div>
 </template>

@@ -37,7 +37,7 @@ async function submit(payload: AdminProductInput): Promise<void> {
 <template>
   <div class="shell flex flex-col gap-10 py-10 sm:py-14">
     <header class="flex flex-col gap-2">
-      <h1 class="display text-[clamp(2.2rem,4.6vw,4rem)]">Новый товар</h1>
+      <h1 class="display text-[clamp(1.35rem,6vw,4rem)]">Новый товар</h1>
       <p class="text-sm text-steel">Заполните карточку — позиция сразу появится в каталоге.</p>
     </header>
 

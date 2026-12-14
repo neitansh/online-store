@@ -162,6 +162,21 @@ describe('apiRequest', () => {
     expect(error.code).toBe('FORBIDDEN')
   })
 
+  it.each(['CSRF_TOKEN_INVALID', 'CSRF_ORIGIN_MISMATCH', 'CSRF_CROSS_SITE'] as const)(
+    'сохраняет CSRF-код %s из конверта ошибки',
+    async (code) => {
+      useAdapter(adapterFor(403, errorEnvelope(code, 'Ошибка CSRF-проверки')))
+
+      const error = await captureError(
+        apiRequest({ url: '/auth/login', method: 'POST', data: { email: 'x' } }),
+      )
+
+      expect(error.status).toBe(403)
+      expect(error.code).toBe(code)
+      expect(error.message).toBe('Ошибка CSRF-проверки')
+    },
+  )
+
   it('сохраняет details валидации 422', async () => {
     const details = { fieldErrors: { email: ['Некорректный email'] } }
     useAdapter(adapterFor(422, errorEnvelope('VALIDATION_ERROR', 'Ошибка валидации', details)))

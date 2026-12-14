@@ -75,7 +75,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="shell flex flex-col gap-10 py-10 sm:py-14">
     <header class="flex flex-col gap-2">
-      <h1 class="display text-[clamp(2.2rem,4.6vw,4rem)]">Админ-панель</h1>
+      <h1 class="display text-[clamp(1.35rem,6vw,4rem)]">Админ-панель</h1>
       <p class="text-sm text-steel">Сводка магазина и быстрые переходы к управлению.</p>
     </header>
 
@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
       class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
       aria-busy="true"
     >
-      <div v-for="index in 4" :key="index" class="h-24 animate-pulse rounded-none bg-slate-200"></div>
+      <div v-for="index in 4" :key="index" class="h-24 animate-pulse rounded-none bg-paper-deep"></div>
     </div>
 
     <UiAlert
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
     >
       <button
         type="button"
-        class="rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
+        class="min-h-11 rounded-none bg-error px-3 py-1.5 text-sm font-medium text-white transition hover:bg-error/85"
         @click="load"
       >
         Повторить
@@ -127,7 +127,7 @@ onBeforeUnmount(() => {
             :key="counter.status"
             class="rounded-none bg-paper-deep px-3 py-2 text-sm"
           >
-            <p class="text-steel">{{ counter.label }}</p>
+            <p class="text-ink/75">{{ counter.label }}</p>
             <p class="text-lg font-semibold text-ink"><AnimatedNumber :value="counter.count" :format="formatQuantity" /></p>
           </li>
         </ul>

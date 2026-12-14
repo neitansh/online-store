@@ -7,6 +7,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import FieldMessage from '@/components/ui/FieldMessage.vue'
 import PasswordInput from '@/components/ui/PasswordInput.vue'
 import UiAlert from '@/components/UiAlert.vue'
+import { MIN_PASSWORD_LENGTH, passwordValidationError } from '@/lib/validation'
 import { safeRedirect } from '@/router/guards'
 import { useAuthStore } from '@/stores/auth'
 
@@ -15,7 +16,7 @@ const form = reactive({ email: '', password: '', confirm: '' })
 const touched = ref(false); const submitting = ref(false)
 
 const emailError = computed(() => !form.email.trim() ? 'Укажите email' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) ? null : 'Некорректный email')
-const passwordError = computed(() => !form.password ? 'Укажите пароль' : form.password.length >= 8 ? null : 'Минимум 8 символов')
+const passwordError = computed(() => passwordValidationError(form.password))
 const confirmError = computed(() => !form.confirm ? 'Повторите пароль' : form.confirm === form.password ? null : 'Пароли не совпадают')
 const isValid = computed(() => !emailError.value && !passwordError.value && !confirmError.value)
 
@@ -31,16 +32,16 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <div class="shell grid min-h-[820px] gap-10 py-12 lg:min-h-[860px] lg:grid-cols-12 lg:items-stretch lg:py-20">
-    <section class="lg:col-span-6 lg:pr-12">
-      <h1 class="display mt-4 text-[clamp(2.1rem,5.8vw,3.8rem)]">Регистрация.</h1>
+  <div class="shell grid gap-10 py-12 lg:min-h-[860px] lg:grid-cols-12 lg:items-stretch lg:py-20">
+    <section class="min-w-0 lg:col-span-6 lg:pr-12">
+      <h1 class="display mt-4 text-[clamp(1.75rem,5.8vw,3.8rem)]">Регистрация.</h1>
       <p class="mt-5 max-w-md text-sm leading-6 text-steel">Создайте аккаунт, чтобы оформлять заказы и возвращаться к сохранённой корзине.</p>
 
       <UiAlert v-if="auth.error" class="mt-8" title="Не удалось зарегистрироваться" :message="auth.error.message" :code="auth.error.code" :request-id="auth.error.requestId" />
 
       <form class="mt-9 flex flex-col gap-6" novalidate @submit.prevent="submit">
-        <label class="flex flex-col gap-2"><span class="eyebrow">Email</span><input v-model="form.email" type="email" autocomplete="email" required class="border-b border-ink/30 bg-transparent py-2 text-lg focus:border-copper focus:outline-none" :aria-invalid="touched && !!emailError" /><FieldMessage :message="touched ? emailError : null" /></label>
-        <label class="flex flex-col gap-2"><span class="eyebrow">Пароль</span><PasswordInput v-model="form.password" autocomplete="new-password" :invalid="touched && !!passwordError" :minlength="8" /><FieldMessage :message="touched ? passwordError : null" hint="Не менее 8 символов." /></label>
+        <label class="flex flex-col gap-2"><span class="eyebrow">Email</span><input v-model="form.email" type="email" autocomplete="email" required class="min-h-11 border-b border-ink/30 bg-transparent py-2 text-lg focus:border-copper focus:outline-none" :aria-invalid="touched && !!emailError" /><FieldMessage :message="touched ? emailError : null" /></label>
+        <label class="flex flex-col gap-2"><span class="eyebrow">Пароль</span><PasswordInput v-model="form.password" autocomplete="new-password" :invalid="touched && !!passwordError" :minlength="MIN_PASSWORD_LENGTH" /><FieldMessage :message="touched ? passwordError : null" :hint="`Не менее ${MIN_PASSWORD_LENGTH} символов.`" /></label>
         <label class="flex flex-col gap-2"><span class="eyebrow">Повторите пароль</span><PasswordInput v-model="form.confirm" autocomplete="new-password" :invalid="touched && !!confirmError" /><FieldMessage :message="touched ? confirmError : null" /></label>
         <div class="flex flex-col items-start gap-4">
           <button type="submit" class="btn-primary" :disabled="submitting || auth.loading">{{ submitting ? 'Создаём…' : 'Создать аккаунт ↗' }}</button>

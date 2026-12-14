@@ -15,22 +15,22 @@ import FooterLink from '@/components/layout/FooterLink.vue'
           </p>
         </div>
         <div class="grid grid-cols-2 gap-8 text-sm lg:col-span-3">
-          <div class="flex flex-col gap-3">
-            <p class="eyebrow text-paper/40">Магазин</p>
+          <div class="flex flex-col gap-1 sm:gap-3">
+            <p class="eyebrow text-paper/55">Магазин</p>
             <FooterLink to="/products?category=PREBUILT" class="hover:text-copper-light">Сборки</FooterLink>
             <FooterLink to="/products" class="hover:text-copper-light">Комплектующие</FooterLink>
             <FooterLink to="/cart" class="hover:text-copper-light">Корзина</FooterLink>
           </div>
-          <div class="flex flex-col gap-3">
-            <p class="eyebrow text-paper/40">Аккаунт</p>
+          <div class="flex flex-col gap-1 sm:gap-3">
+            <p class="eyebrow text-paper/55">Аккаунт</p>
             <FooterLink to="/account" class="hover:text-copper-light">Профиль</FooterLink>
             <FooterLink to="/orders" class="hover:text-copper-light">Заказы</FooterLink>
             <FooterLink to="/auth/login" class="hover:text-copper-light">Войти</FooterLink>
           </div>
         </div>
         <div class="flex flex-col justify-between gap-6 lg:col-span-3">
-          <p class="max-w-xs text-sm leading-6 text-paper/55">Компьютеры, готовые сборки и комплектующие для работы, творчества и исследований.</p>
-          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/35">© 2026 PC STORE</p>
+          <p class="max-w-xs text-sm leading-6 text-paper/65">Компьютеры, готовые сборки и комплектующие для работы, творчества и исследований.</p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/55">© 2026 PC STORE</p>
         </div>
       </div>
     </div>

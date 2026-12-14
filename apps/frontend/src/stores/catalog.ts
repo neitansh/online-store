@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { toApiClientError } from '@/lib/api-client'
 import { describeError } from '@/lib/error-message'
 import type { UiError } from '@/lib/error-message'
+import { pageCount } from '@/lib/pagination'
 import { fetchProducts } from '@/services/products.service'
 import { PRODUCT_SORTS } from '@/types/api'
 import type { ProductCategory, ProductDto, ProductSort } from '@/types/api'
@@ -41,16 +42,18 @@ export const useCatalogStore = defineStore('catalog', () => {
   const offset = ref(0)
   const loadedKey = ref<string | null>(null)
 
-  const queryKey = computed(() => JSON.stringify({
-    limit: limit.value,
-    offset: offset.value,
-    q: search.value,
-    sort: sort.value,
-    category: category.value,
-    min: minPrice.value,
-    max: maxPrice.value,
-    stock: inStock.value,
-  }))
+  const queryKey = computed(() =>
+    JSON.stringify({
+      limit: limit.value,
+      offset: offset.value,
+      q: search.value,
+      sort: sort.value,
+      category: category.value,
+      min: minPrice.value,
+      max: maxPrice.value,
+      stock: inStock.value,
+    }),
+  )
   const page = computed(() => Math.floor(offset.value / limit.value) + 1)
   const totalPages = computed(() => Math.max(1, Math.ceil(total.value / limit.value)))
   const hasPreviousPage = computed(() => offset.value > 0)
@@ -91,26 +94,37 @@ export const useCatalogStore = defineStore('catalog', () => {
     offset.value = (target - 1) * limit.value
   }
 
+  async function requestPage(signal?: AbortSignal) {
+    return fetchProducts(
+      {
+        limit: limit.value,
+        offset: offset.value,
+        q: search.value.length > 0 ? search.value : undefined,
+        sort: sort.value,
+        category: category.value || undefined,
+        minPrice: minPrice.value || undefined,
+        maxPrice: maxPrice.value || undefined,
+        inStock: inStock.value || undefined,
+      },
+      signal,
+    )
+  }
+
   async function load(signal?: AbortSignal): Promise<void> {
-    const key = queryKey.value
     state.value = 'loading'
     error.value = null
 
     try {
-      const result = await fetchProducts(
-        {
-          limit: limit.value,
-          offset: offset.value,
-          q: search.value.length > 0 ? search.value : undefined,
-          sort: sort.value,
-          category: category.value || undefined,
-          minPrice: minPrice.value || undefined,
-          maxPrice: maxPrice.value || undefined,
-          inStock: inStock.value || undefined,
-        },
-        signal,
-      )
+      let result = await requestPage(signal)
+      const lastPage = pageCount(result.total, limit.value)
 
+      if (page.value > lastPage) {
+        offset.value = (lastPage - 1) * limit.value
+        result = await requestPage(signal)
+      }
+
+      const key = queryKey.value
+      error.value = null
       items.value = result.items
       total.value = result.total
       loadedKey.value = key
