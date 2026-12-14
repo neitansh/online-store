@@ -1,3 +1,4 @@
+import { prisma } from '#/database/prisma'
 import { AppError } from '#/lib/app-error'
 import type { CartDto, CartProductSource } from '#/models/cart'
 import { toCartDto } from '#/models/cart'
@@ -34,41 +35,48 @@ export async function addItem(
   productId: string,
   quantity: number,
 ): Promise<CartDto> {
-  const product = assertPurchasable(await cartRepository.findCartProduct(productId), productId)
+  return prisma.$transaction(async (tx) => {
+    await cartRepository.lockUserCart(tx, userId)
 
-  const existing = await cartRepository.findItemByProduct(userId, productId)
-
-  if (!existing && (await cartRepository.countByUserId(userId)) >= CART_MAX_ITEMS) {
-    throw new AppError(
-      409,
-      'CONFLICT',
-      `В корзине может быть не больше ${CART_MAX_ITEMS} позиций`,
-      { maxItems: CART_MAX_ITEMS },
-    )
-  }
-
-  const nextQuantity = (existing?.quantity ?? 0) + quantity
-
-  if (nextQuantity > CART_MAX_QUANTITY) {
-    throw new AppError(
-      409,
-      'CONFLICT',
-      `В корзине может быть не больше ${CART_MAX_QUANTITY} единиц одного товара`,
-      { maxQuantity: CART_MAX_QUANTITY },
-    )
-  }
-
-  if (nextQuantity > product.stock) {
-    throw new AppError(409, 'OUT_OF_STOCK', 'Недостаточно товара на складе', {
+    const product = assertPurchasable(
+      await cartRepository.findCartProduct(productId, tx),
       productId,
-      available: product.stock,
-      requested: nextQuantity,
-    })
-  }
+    )
 
-  await cartRepository.upsertItem(userId, productId, nextQuantity)
+    const existing = await cartRepository.findItemByProduct(userId, productId, tx)
 
-  return getCart(userId)
+    if (!existing && (await cartRepository.countByUserId(userId, tx)) >= CART_MAX_ITEMS) {
+      throw new AppError(
+        409,
+        'CONFLICT',
+        `В корзине может быть не больше ${CART_MAX_ITEMS} позиций`,
+        { maxItems: CART_MAX_ITEMS },
+      )
+    }
+
+    const nextQuantity = (existing?.quantity ?? 0) + quantity
+
+    if (nextQuantity > CART_MAX_QUANTITY) {
+      throw new AppError(
+        409,
+        'CONFLICT',
+        `В корзине может быть не больше ${CART_MAX_QUANTITY} единиц одного товара`,
+        { maxQuantity: CART_MAX_QUANTITY },
+      )
+    }
+
+    if (nextQuantity > product.stock) {
+      throw new AppError(409, 'OUT_OF_STOCK', 'Недостаточно товара на складе', {
+        productId,
+        available: product.stock,
+        requested: nextQuantity,
+      })
+    }
+
+    await cartRepository.upsertItem(userId, productId, nextQuantity, tx)
+
+    return toCartDto(await cartRepository.findByUserId(userId, tx))
+  })
 }
 
 export async function updateItem(
@@ -76,39 +84,50 @@ export async function updateItem(
   itemId: string,
   quantity: number,
 ): Promise<CartDto> {
-  const item = await cartRepository.findItemById(userId, itemId)
+  return prisma.$transaction(async (tx) => {
+    await cartRepository.lockUserCart(tx, userId)
 
-  if (!item) {
-    throw new AppError(404, 'NOT_FOUND', 'Позиция корзины не найдена')
-  }
+    const item = await cartRepository.findItemById(userId, itemId, tx)
 
-  const product = assertPurchasable(item.product, item.productId)
+    if (!item) {
+      throw new AppError(404, 'NOT_FOUND', 'Позиция корзины не найдена')
+    }
 
-  if (quantity > product.stock) {
-    throw new AppError(409, 'OUT_OF_STOCK', 'Недостаточно товара на складе', {
-      productId: item.productId,
-      available: product.stock,
-      requested: quantity,
-    })
-  }
+    const product = assertPurchasable(item.product, item.productId)
 
-  await cartRepository.updateItemQuantity(userId, itemId, quantity)
+    if (quantity > product.stock) {
+      throw new AppError(409, 'OUT_OF_STOCK', 'Недостаточно товара на складе', {
+        productId: item.productId,
+        available: product.stock,
+        requested: quantity,
+      })
+    }
 
-  return getCart(userId)
+    await cartRepository.updateItemQuantity(userId, itemId, quantity, tx)
+
+    return toCartDto(await cartRepository.findByUserId(userId, tx))
+  })
 }
 
 export async function removeItem(userId: string, itemId: string): Promise<CartDto> {
-  const deleted = await cartRepository.deleteItem(userId, itemId)
+  return prisma.$transaction(async (tx) => {
+    await cartRepository.lockUserCart(tx, userId)
 
-  if (deleted === 0) {
-    throw new AppError(404, 'NOT_FOUND', 'Позиция корзины не найдена')
-  }
+    const deleted = await cartRepository.deleteItem(userId, itemId, tx)
 
-  return getCart(userId)
+    if (deleted === 0) {
+      throw new AppError(404, 'NOT_FOUND', 'Позиция корзины не найдена')
+    }
+
+    return toCartDto(await cartRepository.findByUserId(userId, tx))
+  })
 }
 
 export async function clearCart(userId: string): Promise<CartDto> {
-  await cartRepository.deleteByUserId(userId)
+  return prisma.$transaction(async (tx) => {
+    await cartRepository.lockUserCart(tx, userId)
+    await cartRepository.deleteByUserId(userId, tx)
 
-  return getCart(userId)
+    return toCartDto(await cartRepository.findByUserId(userId, tx))
+  })
 }

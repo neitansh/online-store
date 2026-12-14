@@ -69,39 +69,48 @@ async function replayOrder(userId: string, orderId: string): Promise<OrderDto> {
   return toOrderDto(order)
 }
 
+async function replayOrderTx(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  orderId: string,
+): Promise<OrderDto> {
+  const order = await orderRepository.findOrderDetailTx(tx, userId, orderId)
+
+  if (!order) {
+    throw new AppError(404, 'NOT_FOUND', 'Заказ не найден')
+  }
+
+  return toOrderDto(order)
+}
+
 export async function createOrder(
   userId: string,
   idempotencyKey: string,
 ): Promise<CreateOrderResult> {
-  const cartItems = await cartRepository.findByUserId(userId)
-  const requestHash = cartRequestHash(cartItems)
-
-  const existingKey = await orderRepository.findIdempotencyKey(userId, idempotencyKey)
-
-  if (existingKey) {
-    // Позиции в корзине могли измениться после первого оформления:
-    // при непустой корзине отпечаток обязан совпасть, иначе это другой заказ.
-    if (cartItems.length > 0 && existingKey.requestHash !== requestHash) {
-      throw idempotencyConflict()
-    }
-
-    return { order: await replayOrder(userId, existingKey.orderId), created: false }
-  }
-
-  if (cartItems.length === 0) {
-    throw new AppError(400, 'CART_EMPTY', 'Корзина пуста')
-  }
-
   try {
     return await prisma.$transaction(async (tx) => {
-      const concurrentKey = await orderRepository.findIdempotencyKeyTx(tx, userId, idempotencyKey)
+      // Первый в едином порядке блокировок — пользователь. Все изменения
+      // корзины берут ту же блокировку, поэтому состав корзины не может
+      // измениться между чтением и созданием заказа.
+      await cartRepository.lockUserCart(tx, userId)
 
-      if (concurrentKey) {
-        if (concurrentKey.requestHash !== requestHash) {
+      const cartItems = await cartRepository.findByUserId(userId, tx)
+      const requestHash = cartRequestHash(cartItems)
+
+      const existingKey = await orderRepository.findIdempotencyKeyTx(tx, userId, idempotencyKey)
+
+      if (existingKey) {
+        // Позиции в корзине могли измениться после первого оформления:
+        // при непустой корзине отпечаток обязан совпасть, иначе это другой заказ.
+        if (cartItems.length > 0 && existingKey.requestHash !== requestHash) {
           throw idempotencyConflict()
         }
 
-        return { order: await replayOrder(userId, concurrentKey.orderId), created: false }
+        return { order: await replayOrderTx(tx, userId, existingKey.orderId), created: false }
+      }
+
+      if (cartItems.length === 0) {
+        throw new AppError(400, 'CART_EMPTY', 'Корзина пуста')
       }
 
       const products = await orderRepository.lockProducts(
@@ -158,9 +167,8 @@ export async function createOrder(
         }
       }
 
-      // Корзина — тоже разделяемый ресурс: два оформления с разными ключами
-      // не должны списать её дважды. Удаляем позиции и сверяем число строк
-      // с прочитанным составом; расхождение откатывает всю транзакцию.
+      // При удерживаемой блокировке пользователя корзина не может измениться
+      // параллельно. Сверка числа строк остаётся дополнительной защитой.
       const consumed = await orderRepository.deleteCartItems(tx, userId)
 
       if (consumed !== cartItems.length) {
@@ -184,7 +192,8 @@ export async function createOrder(
       const racedKey = await orderRepository.findIdempotencyKey(userId, idempotencyKey)
 
       if (racedKey) {
-        if (racedKey.requestHash !== requestHash) {
+        const currentItems = await cartRepository.findByUserId(userId)
+        if (currentItems.length > 0 && racedKey.requestHash !== cartRequestHash(currentItems)) {
           throw idempotencyConflict()
         }
 

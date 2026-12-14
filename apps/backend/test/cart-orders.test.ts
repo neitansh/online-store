@@ -1,10 +1,9 @@
 import { randomUUID } from 'node:crypto'
 
+import pg from 'pg'
 import request from 'supertest'
 import { afterAll, describe, expect, it } from 'vitest'
 
-process.env['DATABASE_URL'] ??=
-  'postgresql://store:store_dev_password@127.0.0.1:5433/online_store?schema=public'
 process.env['SESSION_SECRET'] ??= 'test-session-secret-value-32-chars-min'
 process.env['NODE_ENV'] ??= 'test'
 process.env['COOKIE_SECURE'] ??= 'false'
@@ -33,7 +32,7 @@ async function registerUser(label: string): Promise<TestSession> {
   const response = await agent
     .post('/api/v1/auth/register')
     .set('X-CSRF-Token', token)
-    .send({ email: `cart-orders-${runId}-${label}@example.test`, password: 'password123' })
+    .send({ email: `cart-orders-${runId}-${label}@example.test`, password: 'TestPassword-2026!' })
 
   expect(response.status).toBe(201)
 
@@ -97,6 +96,29 @@ async function readStock(productId: string): Promise<number> {
   })
 
   return product.stock
+}
+
+async function waitForProductLockWait(timeoutMs = 5000): Promise<void> {
+  const deadline = Date.now() + timeoutMs
+
+  while (Date.now() < deadline) {
+    const rows = await prisma.$queryRaw<{ count: number }[]>`
+      SELECT count(*)::int AS count
+      FROM pg_stat_activity
+      WHERE datname = current_database()
+        AND wait_event_type = 'Lock'
+        AND query ILIKE '%FROM%products%'
+        AND query ILIKE '%FOR UPDATE%'
+    `
+
+    if ((rows[0]?.count ?? 0) > 0) {
+      return
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 25))
+  }
+
+  throw new Error('Checkout не дошёл до блокировки товара за отведённое время')
 }
 
 afterAll(async () => {
@@ -458,4 +480,74 @@ describe('Заказы', () => {
     })
     expect(orders).toBe(1)
   })
+
+  it('добавление новой позиции во время checkout не теряется и не попадает в старый заказ', async () => {
+    const session = await registerUser('order-concurrent-add')
+    const first = await createProduct({ name: 'Основной', price: '10.00', stock: 10 })
+    const second = await createProduct({ name: 'Добавленный', price: '20.00', stock: 10 })
+    await addToCart(session, first.id, 2)
+
+    const blocker = new pg.Client({ connectionString: process.env['DATABASE_URL'] })
+    await blocker.connect()
+    await blocker.query('BEGIN')
+    await blocker.query('SELECT id FROM products WHERE id = $1::uuid FOR UPDATE', [first.id])
+
+    try {
+      const checkoutPromise = Promise.resolve(checkout(session, `concurrent-add-${runId}`))
+      await waitForProductLockWait()
+      const addPromise = Promise.resolve(addToCart(session, second.id, 1))
+      await new Promise((resolve) => setTimeout(resolve, 150))
+      await blocker.query('COMMIT')
+
+      const [checkoutResponse, addResponse] = await Promise.all([checkoutPromise, addPromise])
+      expect(checkoutResponse.status).toBe(201)
+      expect(addResponse.status).toBe(200)
+
+      const order = checkoutResponse.body.data.order
+      expect(order.items).toHaveLength(1)
+      expect(order.items[0].productId).toBe(first.id)
+      expect(order.items[0].quantity).toBe(2)
+
+      const cart = await session.agent.get('/api/v1/cart')
+      expect(cart.body.data.cart.items).toHaveLength(1)
+      expect(cart.body.data.cart.items[0]).toMatchObject({ productId: second.id, quantity: 1 })
+    } finally {
+      await blocker.end().catch(() => undefined)
+    }
+  }, 15_000)
+
+  it('изменение количества существующей позиции во время checkout не теряется молча', async () => {
+    const session = await registerUser('order-concurrent-update')
+    const product = await createProduct({ name: 'Количество', price: '15.00', stock: 10 })
+    const added = await addToCart(session, product.id, 2)
+    const itemId = added.body.data.cart.items[0].id as string
+
+    const blocker = new pg.Client({ connectionString: process.env['DATABASE_URL'] })
+    await blocker.connect()
+    await blocker.query('BEGIN')
+    await blocker.query('SELECT id FROM products WHERE id = $1::uuid FOR UPDATE', [product.id])
+
+    try {
+      const checkoutPromise = Promise.resolve(checkout(session, `concurrent-update-${runId}`))
+      await waitForProductLockWait()
+      const updatePromise = Promise.resolve(
+        session.agent
+          .patch(`/api/v1/cart/items/${itemId}`)
+          .set('X-CSRF-Token', session.token)
+          .send({ quantity: 1 }),
+      )
+      await new Promise((resolve) => setTimeout(resolve, 150))
+      await blocker.query('COMMIT')
+
+      const [checkoutResponse, updateResponse] = await Promise.all([checkoutPromise, updatePromise])
+      expect(checkoutResponse.status).toBe(201)
+      expect(checkoutResponse.body.data.order.items[0].quantity).toBe(2)
+      // checkout удерживает блокировку пользователя, поэтому update выполняется после
+      // очистки корзины и честно получает 404, а не теряет изменение молча.
+      expect(updateResponse.status).toBe(404)
+      expect(await readStock(product.id)).toBe(8)
+    } finally {
+      await blocker.end().catch(() => undefined)
+    }
+  }, 15_000)
 })
