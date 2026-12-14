@@ -3,8 +3,6 @@ import { beforeAll, describe, expect, it, vi } from 'vitest'
 
 import type { ProductSource } from '#/models/product'
 
-process.env['DATABASE_URL'] ??=
-  'postgresql://store:store_dev_password@127.0.0.1:5433/online_store?schema=public'
 process.env['SESSION_SECRET'] ??= 'test-session-secret-value-32-chars-min'
 process.env['NODE_ENV'] ??= 'test'
 process.env['RATE_LIMIT_MAX'] ??= '10000'
