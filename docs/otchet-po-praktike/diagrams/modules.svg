@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="930" viewBox="0 0 1380 930">
+<title>Схема взаимодействия файлов и модулей online-store</title>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#334155"/></marker>
+  <marker id="arrow-white" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#ffffff"/></marker>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="1380" height="930" fill="#ffffff"/>
+<text x="20" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="start">Взаимодействие файлов и модулей проекта</text>
+<text x="20" y="54" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">Стрелки показывают фактические импорты и вызовы; рамки — слои приложения</text>
+<rect x="20" y="74" width="650" height="520" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="34" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#2563eb" text-anchor="start">apps/frontend/src — клиентская часть</text>
+<rect x="40" y="104" width="170" height="54" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="49" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">index.html</text>
+<text x="49" y="141.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">&lt;div id=&quot;app&quot;&gt;</text>
+<text x="49" y="155.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">/src/main.ts</text>
+<rect x="230" y="104" width="200" height="54" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="239" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">main.ts</text>
+<text x="239" y="141.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">createPinia()</text>
+<text x="239" y="155.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">useAuthStore.ensureInitialized()</text>
+<rect x="450" y="104" width="200" height="54" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="459" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">App.vue</text>
+<text x="459" y="141.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">SiteHeader / RouterView</text>
+<text x="459" y="155.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">cart.load() при auth</text>
+<rect x="40" y="180" width="280" height="64" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="49" y="200" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">router/index.ts</text>
+<text x="49" y="217.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">vue-router/auto-routes</text>
+<text x="49" y="231.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">createWebHistory</text>
+<text x="49" y="246.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">installGuards(router)</text>
+<rect x="340" y="180" width="310" height="64" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="349" y="200" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">router/guards.ts</text>
+<text x="349" y="217.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">AUTH_PREFIXES, ADMIN_PREFIX</text>
+<text x="349" y="231.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">isAuthenticated / isAdmin</text>
+<text x="349" y="246.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">safeRedirect → /403</text>
+<rect x="40" y="266" width="285" height="78" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="49" y="286" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">pages/** (файловые маршруты)</text>
+<text x="49" y="303.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">index, products, cart, checkout,</text>
+<text x="49" y="317.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">orders, account, auth/*, admin/*,</text>
+<text x="49" y="332.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">403, [...path]</text>
+<rect x="345" y="266" width="305" height="78" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="354" y="286" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">components/**</text>
+<text x="354" y="303.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">CatalogView, ProductCard,</text>
+<text x="354" y="317.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">ProductForm, CartLineItem,</text>
+<text x="354" y="332.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" font-weight="normal" fill="#334155" text-anchor="start">UiAlert, UiPagination, layout/**</text>
+<rect x="40" y="366" width="610" height="66" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="49" y="386" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">stores/*.ts (Pinia)</text>
+<text x="49" y="403.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">auth.ts · cart.ts · catalog.ts · admin-products.ts · health.ts</text>
+<text x="49" y="417.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">state, getters, actions; последовательная очередь мутаций корзины</text>
+<rect x="40" y="452" width="610" height="66" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="49" y="472" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">services/*.service.ts</text>
+<text x="49" y="489.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">auth · cart · categories · products · orders · admin · health</text>
+<text x="49" y="503.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">типизированные вызовы API, разбор ответа envelope</text>
+<rect x="40" y="538" width="610" height="44" rx="7" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="49" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1e3a8a" text-anchor="start">lib/api-client.ts (Axios) + types/api.ts + lib/money.ts, catalog.ts, validation.ts</text>
+<text x="49" y="575.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#334155" text-anchor="start">baseURL &#x27;/api/v1&#x27;; withCredentials; xsrfCookieName &#x27;csrf_token&#x27;; разбор envelope {success,data,error,meta}</text>
+<path d="M 210 131 L 230 131" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 430 131 L 450 131" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 140 158 L 140 180" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 320 212 L 340 212" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 180 244 L 180 266" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 325 305 L 345 305" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 182 344 L 182 366" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 497 344 L 497 366" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 345 432 L 345 452" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 345 518 L 345 538" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 650 560 L 680 560 L 680 131 L 710 131" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="420" y="570" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1d4ed8" text-anchor="start">HTTP /api/v1</text>
+<rect x="700" y="74" width="660" height="520" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="714" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#16a34a" text-anchor="start">Интерфейс и серверная часть</text>
+<rect x="720" y="104" width="300" height="54" rx="7" fill="#ffffff" stroke="#4ade80" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="729" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#166534" text-anchor="start">Vite dev server / Nginx</text>
+<text x="729" y="141.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">proxy &#x27;/api&#x27; → localhost:3001 / backend:3001</text>
+<text x="729" y="155.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">SPA fallback, статика dist/</text>
+<rect x="1040" y="104" width="300" height="54" rx="7" fill="#ffffff" stroke="#4ade80" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1049" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#166534" text-anchor="start">server.ts</text>
+<text x="1049" y="141.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">createApp(); app.listen();</text>
+<text x="1049" y="155.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">SIGINT/SIGTERM shutdown</text>
+<rect x="720" y="174" width="620" height="86" rx="7" fill="#ffffff" stroke="#4ade80" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="729" y="194" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#166534" text-anchor="start">app.ts — createApp()</text>
+<text x="729" y="211.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="start">helmet → requestId → pino-http → cors → requireJsonContentType → express.json(100kb)</text>
+<text x="729" y="225.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="start">→ rate-limit (PostgreSQL) → no-store → express-session → session-timeout</text>
+<text x="729" y="240.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="start">→ csrfProtection → /api (file-router) → notFoundHandler → errorHandler</text>
+<rect x="720" y="276" width="300" height="70" rx="7" fill="#ffffff" stroke="#4ade80" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="729" y="296" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#166534" text-anchor="start">routes/index.ts</text>
+<text x="729" y="313.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">createApiRouter()</text>
+<text x="729" y="327.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">createFileRouter()</text>
+<text x="729" y="342.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">монтируется на /api</text>
+<rect x="1040" y="276" width="300" height="70" rx="7" fill="#ffffff" stroke="#4ade80" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1049" y="296" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#166534" text-anchor="start">routes/file-router.ts</text>
+<text x="1049" y="313.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">discoverRoutes(): api/** → URL</text>
+<text x="1049" y="327.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">middleware + validation</text>
+<text x="1049" y="342.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">405 fallback, конфликты</text>
+<rect x="720" y="366" width="300" height="78" rx="7" fill="#ffffff" stroke="#4ade80" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="729" y="386" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#166534" text-anchor="start">api/v1/** endpoint-файлы</text>
+<text x="729" y="403.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">24 файла (30 методов): auth, products,</text>
+<text x="729" y="417.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">categories, cart, orders,</text>
+<text x="729" y="432.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">admin, health, profile</text>
+<rect x="1040" y="366" width="300" height="78" rx="7" fill="#ffffff" stroke="#4ade80" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1049" y="386" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#166534" text-anchor="start">middleware/**</text>
+<text x="1049" y="403.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">require-auth, require-role,</text>
+<text x="1049" y="417.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">csrf, validate (Zod),</text>
+<text x="1049" y="432.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">rate-limit, error-handler</text>
+<rect x="720" y="464" width="300" height="66" rx="7" fill="#ffffff" stroke="#4ade80" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="729" y="484" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#166534" text-anchor="start">services/*.service.ts</text>
+<text x="729" y="501.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">auth, product, catalog, cart,</text>
+<text x="729" y="515.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">order, admin, health</text>
+<text x="729" y="530.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">транзакции и бизнес-правила</text>
+<rect x="1040" y="464" width="300" height="66" rx="7" fill="#ffffff" stroke="#4ade80" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1049" y="484" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#166534" text-anchor="start">repositories/*.repository.ts</text>
+<text x="1049" y="501.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">user, product, cart, order,</text>
+<text x="1049" y="515.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">admin, session</text>
+<text x="1049" y="530.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" font-weight="normal" fill="#334155" text-anchor="start">Prisma и SQL-запросы</text>
+<path d="M 1020 131 L 1040 131" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 1190 158 L 1190 174" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 870 260 L 870 276" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 1020 311 L 1040 311" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 870 346 L 870 366" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 1190 346 L 1190 366" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 1020 405 L 1040 405" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 870 444 L 870 464" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 1190 444 L 1190 464" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 1020 497 L 1040 497" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="20" y="620" width="650" height="150" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="34" y="644" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#64748b" text-anchor="start">Конфигурация, сборка и проверки</text>
+<rect x="40" y="648" width="300" height="104" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="49" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#334155" text-anchor="start">package.json / pnpm-workspace.yaml</text>
+<text x="49" y="685.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">pnpm 12 · scripts dev/build/test</text>
+<text x="49" y="699.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">Node.js Package Imports &#x27;#/*&#x27;</text>
+<text x="49" y="714.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">Vue Router plugin &#x27;vue-router/vite&#x27;</text>
+<rect x="355" y="648" width="300" height="104" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="364" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#334155" text-anchor="start">vite.config.ts / tsconfig / eslint</text>
+<text x="364" y="685.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">@vitejs/plugin-vue, tailwindcss, VueRouter</text>
+<text x="364" y="699.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">alias @ → src, proxy /api</text>
+<text x="364" y="714.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">strict TS, ESLint, Prettier</text>
+<rect x="700" y="620" width="660" height="150" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="714" y="644" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#ca8a04" text-anchor="start">Данные и вспомогательные точки входа</text>
+<rect x="720" y="648" width="300" height="104" rx="7" fill="#ffffff" stroke="#facc15" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="729" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#854d0e" text-anchor="start">database/prisma.ts + database/pool.ts</text>
+<text x="729" y="685.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">PrismaClient (@prisma/adapter-pg)</text>
+<text x="729" y="699.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">pg.Pool для session/rate_limit</text>
+<text x="729" y="714.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="normal" fill="#334155" text-anchor="start">DATABASE_URL (PostgreSQL 18)</text>
+<rect x="1040" y="648" width="300" height="104" rx="7" fill="#ffffff" stroke="#facc15" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1049" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#854d0e" text-anchor="start">Prisma: schema, migrations, seed</text>
+<text x="1049" y="685.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">schema.prisma (9 моделей)</text>
+<text x="1049" y="699.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">7 миграций · seed.ts (49 товаров)</text>
+<text x="1049" y="714.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#334155" text-anchor="start">create-admin.ts (bootstrap ADMIN)</text>
+<path d="M 1190 530 L 1190 648" fill="none" stroke="#ca8a04" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 1020 700 L 1040 700" fill="none" stroke="#ca8a04" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1200" y="600" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#4f46e5" text-anchor="start">SQL через Prisma/pg</text>
+<rect x="20" y="795" width="1340" height="92" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="34" y="819" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#4f46e5" text-anchor="start">PostgreSQL — таблицы и связи</text>
+<rect x="40" y="825" width="610" height="48" rx="7" fill="#ffffff" stroke="#818cf8" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="49" y="845" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#3730a3" text-anchor="start">users ⇄ orders ⇄ order_items</text>
+<text x="49" y="862.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.6" font-weight="normal" fill="#334155" text-anchor="start">order_items.product_id → products;</text>
+<text x="49" y="876.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.6" font-weight="normal" fill="#334155" text-anchor="start">users → cart, idempotency_keys, audit_logs</text>
+<rect x="670" y="825" width="670" height="48" rx="7" fill="#ffffff" stroke="#818cf8" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="679" y="845" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#3730a3" text-anchor="start">session · rate_limits · idempotency_keys</text>
+<text x="679" y="862.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.6" font-weight="normal" fill="#334155" text-anchor="start">Технические таблицы: сессии connect-pg-simple,</text>
+<text x="679" y="876.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.6" font-weight="normal" fill="#334155" text-anchor="start">счётчики лимитов, ключи идемпотентности заказа</text>
+<path d="M 870 752 L 870 795" fill="none" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="880" y="782" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#4f46e5" text-anchor="start">SQL</text>
+<text x="20" y="918" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#64748b" text-anchor="start">Примечание: production-стек дополнительно включает Nginx, Docker Compose, one-shot migrate и healthcheck /api/v1/health.</text>
+</svg>

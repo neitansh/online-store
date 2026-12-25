@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1000" viewBox="0 0 1160 1000">
+<title>ER-диаграмма базы данных online_store</title>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#334155"/></marker>
+  <marker id="arrow-white" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 z" fill="#ffffff"/></marker>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="1160" height="1000" fill="#ffffff"/>
+<text x="18" y="26" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="start">Физическая модель базы данных online_store (PostgreSQL)</text>
+<text x="18" y="46" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#475569" text-anchor="start">Обозначения: PK — первичный ключ, FK — внешний ключ, UQ — уникальное ограничение, NULL — допустимо пустое значение</text>
+<path d="M 350 186 L 410 186" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="353.5" y="181" width="3" height="10" fill="#334155"/>
+<path d="M 409 186 L 418 180 M 409 186 L 418 192 M 409 186 L 418 186" stroke="#334155" stroke-width="1.8" fill="none"/>
+<rect x="359.745" y="167" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="366" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">1</text>
+<rect x="387.745" y="167" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="394" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">N</text>
+<path d="M 350 438 L 410 438" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="353.5" y="433" width="3" height="10" fill="#334155"/>
+<path d="M 409 438 L 418 432 M 409 438 L 418 444 M 409 438 L 418 438" stroke="#334155" stroke-width="1.8" fill="none"/>
+<rect x="359.745" y="419" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="366" y="430" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">1</text>
+<rect x="387.745" y="419" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="394" y="430" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">N</text>
+<path d="M 575 270 L 575 342" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="573.5" y="270" width="3" height="10" fill="#334155"/>
+<path d="M 575 341 L 569 350 M 575 341 L 581 350 M 575 341 L 575 350" stroke="#334155" stroke-width="1.8" fill="none"/>
+<rect x="554.745" y="315" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="561" y="326" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">1</text>
+<rect x="583.745" y="315" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="590" y="326" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">N</text>
+<path d="M 185 86 L 185 68 L 965 68 L 965 86" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="183.5" y="76" width="3" height="10" fill="#334155"/>
+<path d="M 965 85 L 959 94 M 965 85 L 971 94 M 965 85 L 965 94" stroke="#334155" stroke-width="1.8" fill="none"/>
+<rect x="193.745" y="67" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="200" y="78" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">1</text>
+<rect x="943.745" y="53" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="950" y="64" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">N</text>
+<path d="M 20 251 L 9 251 L 9 846 L 410 846" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="13.5" y="246" width="3" height="10" fill="#334155"/>
+<path d="M 409 846 L 418 840 M 409 846 L 418 852 M 409 846 L 418 846" stroke="#334155" stroke-width="1.8" fill="none"/>
+<rect x="-3.255" y="232" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="3" y="243" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">1</text>
+<rect x="387.745" y="827" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="394" y="838" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">N</text>
+<path d="M 350 652 L 392 652 L 392 876 L 410 876" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="353.5" y="647" width="3" height="10" fill="#334155"/>
+<path d="M 409 876 L 418 870 M 409 876 L 418 882 M 409 876 L 418 876" stroke="#334155" stroke-width="1.8" fill="none"/>
+<rect x="359.745" y="633" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="366" y="644" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">1</text>
+<rect x="387.745" y="857" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="394" y="868" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">N</text>
+<path d="M 740 186 L 800 186" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="743.5" y="181" width="3" height="10" fill="#334155"/>
+<circle cx="792" cy="186" r="5" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<rect x="798" y="180" width="4" height="12" fill="#334155"/>
+<rect x="749.745" y="167" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="756" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">1</text>
+<rect x="756.98" y="194" width="32.04" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="773" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">0..1</text>
+<path d="M 350 271 L 372 271 L 372 720 L 1075 720 L 1075 547" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
+<circle cx="365" cy="271" r="5" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+<rect x="352" y="265" width="4" height="12" fill="#64748b"/>
+<path d="M 1075 548 L 1069 539 M 1075 548 L 1081 539 M 1075 548 L 1075 539" stroke="#334155" stroke-width="1.8" fill="none"/>
+<rect x="353.98" y="246" width="32.04" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="370" y="257" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">0..1</text>
+<rect x="1056.745" y="701" width="12.51" height="14" rx="3" fill="#ffffff" opacity="0.95"/><text x="1063" y="712" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1e293b" text-anchor="middle">N</text>
+<rect x="20" y="86" width="330" height="205" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 20 92 Q 20 86 26 86 L 344 86 Q 350 86 350 92 L 350 114 L 20 114 Z" fill="#e8efff" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="28" y="105" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" font-weight="bold" fill="#1e3a8a" text-anchor="start">users</text>
+<text x="28" y="130" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="start">id</text>
+<text x="170" y="130" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#b42318" text-anchor="start">PK</text>
+<text x="342" y="130" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="21" y="136" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="151" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">email</text>
+<text x="170" y="151" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#047857" text-anchor="start">UQ</text>
+<text x="342" y="151" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(255)</text>
+<text x="28" y="172" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">password_hash</text>
+<text x="342" y="172" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(255)</text>
+<rect x="21" y="178" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="193" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">role</text>
+<text x="342" y="193" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">UserRole</text>
+<text x="28" y="214" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">is_blocked</text>
+<text x="342" y="214" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">boolean</text>
+<rect x="21" y="220" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="235" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">created_at</text>
+<text x="342" y="235" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<text x="28" y="256" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">updated_at</text>
+<text x="342" y="256" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<text x="28" y="283" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="start" font-style="italic">CHECK: role ∈ {USER, ADMIN}; INDEX(role)</text>
+<rect x="20" y="342" width="330" height="352" rx="6" fill="#ffffff" stroke="#166534" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 20 348 Q 20 342 26 342 L 344 342 Q 350 342 350 348 L 350 370 L 20 370 Z" fill="#e8f5ee" stroke="#166534" stroke-width="1.5"/>
+<text x="28" y="361" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" font-weight="bold" fill="#166534" text-anchor="start">products</text>
+<text x="28" y="386" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="start">id</text>
+<text x="170" y="386" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#b42318" text-anchor="start">PK</text>
+<text x="342" y="386" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="21" y="392" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="407" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">name</text>
+<text x="342" y="407" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(255)</text>
+<text x="28" y="428" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">description</text>
+<text x="342" y="428" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">text NULL</text>
+<rect x="21" y="434" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="449" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">price</text>
+<text x="342" y="449" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">decimal(12,2)</text>
+<text x="28" y="470" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">image_url</text>
+<text x="342" y="470" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(2048) NULL</text>
+<rect x="21" y="476" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="491" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">stock</text>
+<text x="342" y="491" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">integer</text>
+<text x="28" y="512" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">is_active</text>
+<text x="342" y="512" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">boolean</text>
+<rect x="21" y="518" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="533" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">category</text>
+<text x="342" y="533" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(32)</text>
+<text x="28" y="554" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">brand</text>
+<text x="342" y="554" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(80) NULL</text>
+<rect x="21" y="560" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="575" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">tagline</text>
+<text x="342" y="575" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(180) NULL</text>
+<text x="28" y="596" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">specs</text>
+<text x="342" y="596" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">jsonb NULL</text>
+<rect x="21" y="602" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="617" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">is_featured</text>
+<text x="342" y="617" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">boolean</text>
+<text x="28" y="638" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">created_at</text>
+<text x="342" y="638" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<rect x="21" y="644" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="659" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">updated_at</text>
+<text x="342" y="659" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<text x="28" y="686" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="start" font-style="italic">CHECK: price ≥ 0, stock ≥ 0, category ∈ 11 значений</text>
+<rect x="20" y="746" width="330" height="121" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 20 752 Q 20 746 26 746 L 344 746 Q 350 746 350 752 L 350 774 L 20 774 Z" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="28" y="765" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" font-weight="bold" fill="#334155" text-anchor="start">session</text>
+<text x="28" y="790" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="start">sid</text>
+<text x="170" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#b42318" text-anchor="start">PK</text>
+<text x="342" y="790" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar</text>
+<rect x="21" y="796" width="328" height="21" fill="#f8fafc"/>
+<text x="28" y="811" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">sess</text>
+<text x="342" y="811" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">json</text>
+<text x="28" y="832" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">expire</text>
+<text x="342" y="832" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamp(6)</text>
+<text x="28" y="859" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="start" font-style="italic">Таблица connect-pg-simple; INDEX(expire)</text>
+<rect x="410" y="86" width="330" height="184" rx="6" fill="#ffffff" stroke="#9a3412" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 410 92 Q 410 86 416 86 L 734 86 Q 740 86 740 92 L 740 114 L 410 114 Z" fill="#fff3e2" stroke="#9a3412" stroke-width="1.5"/>
+<text x="418" y="105" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" font-weight="bold" fill="#9a3412" text-anchor="start">orders</text>
+<text x="418" y="130" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="start">id</text>
+<text x="560" y="130" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#b42318" text-anchor="start">PK</text>
+<text x="732" y="130" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="411" y="136" width="328" height="21" fill="#f8fafc"/>
+<text x="418" y="151" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">user_id</text>
+<text x="560" y="151" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#1d4ed8" text-anchor="start">FK→users</text>
+<text x="732" y="151" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<text x="418" y="172" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">total_amount</text>
+<text x="732" y="172" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">decimal(12,2)</text>
+<rect x="411" y="178" width="328" height="21" fill="#f8fafc"/>
+<text x="418" y="193" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">status</text>
+<text x="732" y="193" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">OrderStatus</text>
+<text x="418" y="214" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">created_at</text>
+<text x="732" y="214" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<rect x="411" y="220" width="328" height="21" fill="#f8fafc"/>
+<text x="418" y="235" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">updated_at</text>
+<text x="732" y="235" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<text x="418" y="262" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="start" font-style="italic">FK ON DELETE RESTRICT; CHECK total_amount ≥ 0</text>
+<rect x="410" y="342" width="330" height="184" rx="6" fill="#ffffff" stroke="#92400e" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 410 348 Q 410 342 416 342 L 734 342 Q 740 342 740 348 L 740 370 L 410 370 Z" fill="#fff7e6" stroke="#92400e" stroke-width="1.5"/>
+<text x="418" y="361" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" font-weight="bold" fill="#92400e" text-anchor="start">order_items</text>
+<text x="418" y="386" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="start">id</text>
+<text x="560" y="386" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#b42318" text-anchor="start">PK</text>
+<text x="732" y="386" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="411" y="392" width="328" height="21" fill="#f8fafc"/>
+<text x="418" y="407" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">order_id</text>
+<text x="560" y="407" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#1d4ed8" text-anchor="start">FK→orders</text>
+<text x="732" y="407" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<text x="418" y="428" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">product_id</text>
+<text x="560" y="428" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#1d4ed8" text-anchor="start">FK→products</text>
+<text x="732" y="428" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="411" y="434" width="328" height="21" fill="#f8fafc"/>
+<text x="418" y="449" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">quantity</text>
+<text x="732" y="449" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">integer</text>
+<text x="418" y="470" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">price</text>
+<text x="732" y="470" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">decimal(12,2)</text>
+<rect x="411" y="476" width="328" height="21" fill="#f8fafc"/>
+<text x="418" y="491" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">product_name_snapshot</text>
+<text x="732" y="491" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(255)</text>
+<text x="418" y="518" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="start" font-style="italic">UQ(order_id, product_id); CHECK quantity &gt; 0, price ≥ 0</text>
+<rect x="410" y="746" width="330" height="184" rx="6" fill="#ffffff" stroke="#6b21a8" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 410 752 Q 410 746 416 746 L 734 746 Q 740 746 740 752 L 740 774 L 410 774 Z" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.5"/>
+<text x="418" y="765" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" font-weight="bold" fill="#6b21a8" text-anchor="start">cart</text>
+<text x="418" y="790" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="start">id</text>
+<text x="560" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#b42318" text-anchor="start">PK</text>
+<text x="732" y="790" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="411" y="796" width="328" height="21" fill="#f8fafc"/>
+<text x="418" y="811" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">user_id</text>
+<text x="560" y="811" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#1d4ed8" text-anchor="start">FK→users</text>
+<text x="732" y="811" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<text x="418" y="832" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">product_id</text>
+<text x="560" y="832" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#1d4ed8" text-anchor="start">FK→products</text>
+<text x="732" y="832" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="411" y="838" width="328" height="21" fill="#f8fafc"/>
+<text x="418" y="853" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">quantity</text>
+<text x="732" y="853" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">integer</text>
+<text x="418" y="874" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">created_at</text>
+<text x="732" y="874" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<rect x="411" y="880" width="328" height="21" fill="#f8fafc"/>
+<text x="418" y="895" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">updated_at</text>
+<text x="732" y="895" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<text x="418" y="922" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="start" font-style="italic">UQ(user_id, product_id); CHECK 1 ≤ quantity ≤ 99</text>
+<rect x="800" y="86" width="330" height="184" rx="6" fill="#ffffff" stroke="#155e75" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 800 92 Q 800 86 806 86 L 1124 86 Q 1130 86 1130 92 L 1130 114 L 800 114 Z" fill="#e6f7fb" stroke="#155e75" stroke-width="1.5"/>
+<text x="808" y="105" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" font-weight="bold" fill="#155e75" text-anchor="start">idempotency_keys</text>
+<text x="808" y="130" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="start">id</text>
+<text x="950" y="130" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#b42318" text-anchor="start">PK</text>
+<text x="1122" y="130" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="801" y="136" width="328" height="21" fill="#f8fafc"/>
+<text x="808" y="151" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">user_id</text>
+<text x="950" y="151" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#1d4ed8" text-anchor="start">FK→users</text>
+<text x="1122" y="151" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<text x="808" y="172" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">key</text>
+<text x="1122" y="172" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(255)</text>
+<rect x="801" y="178" width="328" height="21" fill="#f8fafc"/>
+<text x="808" y="193" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">request_hash</text>
+<text x="1122" y="193" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(64)</text>
+<text x="808" y="214" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">order_id</text>
+<text x="950" y="214" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#1d4ed8" text-anchor="start">FK→orders UQ</text>
+<text x="1122" y="214" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="801" y="220" width="328" height="21" fill="#f8fafc"/>
+<text x="808" y="235" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">created_at</text>
+<text x="1122" y="235" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<text x="808" y="262" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="start" font-style="italic">UQ(user_id, key); FK ON DELETE CASCADE</text>
+<rect x="800" y="342" width="330" height="205" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 800 348 Q 800 342 806 342 L 1124 342 Q 1130 342 1130 348 L 1130 370 L 800 370 Z" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="808" y="361" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" font-weight="bold" fill="#334155" text-anchor="start">audit_logs</text>
+<text x="808" y="386" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="start">id</text>
+<text x="950" y="386" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#b42318" text-anchor="start">PK</text>
+<text x="1122" y="386" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid</text>
+<rect x="801" y="392" width="328" height="21" fill="#f8fafc"/>
+<text x="808" y="407" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">actor_id</text>
+<text x="950" y="407" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#1d4ed8" text-anchor="start">FK→users</text>
+<text x="1122" y="407" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">uuid NULL</text>
+<text x="808" y="428" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">action</text>
+<text x="1122" y="428" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(64)</text>
+<rect x="801" y="434" width="328" height="21" fill="#f8fafc"/>
+<text x="808" y="449" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">entity</text>
+<text x="1122" y="449" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(64)</text>
+<text x="808" y="470" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">entity_id</text>
+<text x="1122" y="470" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(255) NULL</text>
+<rect x="801" y="476" width="328" height="21" fill="#f8fafc"/>
+<text x="808" y="491" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">metadata</text>
+<text x="1122" y="491" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">jsonb NULL</text>
+<text x="808" y="512" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">created_at</text>
+<text x="1122" y="512" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<text x="808" y="539" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="start" font-style="italic">FK actor_id ON DELETE SET NULL; INDEX(entity, entity_id)</text>
+<rect x="800" y="746" width="330" height="121" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 800 752 Q 800 746 806 746 L 1124 746 Q 1130 746 1130 752 L 1130 774 L 800 774 Z" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="808" y="765" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" font-weight="bold" fill="#334155" text-anchor="start">rate_limits</text>
+<text x="808" y="790" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="bold" fill="#0f172a" text-anchor="start">key</text>
+<text x="950" y="790" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" font-weight="bold" fill="#b42318" text-anchor="start">PK</text>
+<text x="1122" y="790" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">varchar(255)</text>
+<rect x="801" y="796" width="328" height="21" fill="#f8fafc"/>
+<text x="808" y="811" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">count</text>
+<text x="1122" y="811" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">integer</text>
+<text x="808" y="832" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.0" font-weight="normal" fill="#0f172a" text-anchor="start">reset_at</text>
+<text x="1122" y="832" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="10.0" font-weight="normal" fill="#334155" text-anchor="end">timestamptz(3)</text>
+<text x="808" y="859" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#475569" text-anchor="start" font-style="italic">Общий счётчик rate limiter; INDEX(reset_at)</text>
+<text x="18" y="986" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="normal" fill="#475569" text-anchor="start">Связь orders → idempotency_keys — 1 : 0..1 (UNIQUE order_id); связь users → audit_logs необязательна (actor_id NULL, ON DELETE SET NULL).</text>
+</svg>
