@@ -34,6 +34,7 @@ test-results/
 playwright-report/
 blob-report/
 .gigatool/
+.dev/
 !.env.production.example
 
 # Локальные инструкции AI-агентов не публикуются
